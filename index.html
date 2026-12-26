@@ -219,6 +219,7 @@ document.addEventListener("input",function(ev){
   .step.esc { border-left-color:var(--accent-purple); } .step.esc .step-n { background:var(--accent-purple); }
   .step.warn { border-left-color:var(--accent-amber); } .step.warn .step-n { background:var(--accent-amber); }
   .dose-live { font-weight:700; color:var(--accent-teal); white-space:nowrap; }
+  .dose-live[data-ufhinf] { white-space:normal; }
   .nodo { border:1px solid var(--accent-red-border); background:var(--accent-red-bg); border-radius:var(--radius-md); padding:11px 14px; margin:1rem 0; }
   .nodo-t { font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-red); margin-bottom:5px; }
   .nodo ul { margin:0; padding-left:16px; } .nodo li { font-size:12.5px; line-height:1.55; margin-bottom:3px; }
@@ -687,7 +688,7 @@ html.js.motore-ko #nomotore{display:block}
     <tr><td class="pr-mol">Dobutamina</td><td class="pr-dose">fino a <b>10 µg/kg/min</b> — con 250 mg in 50 mL: <span class="dose-live" data-drug="dobutamina" data-dose="2-10"></span></td><td class="pr-rene">Nessun aggiustamento indicato; effetto della compromissione renale «non noto», da monitorare (scheda tecnica di dobutamina, 4.4) <span class="prov prov-rcp">scheda tecnica</span></td><td>Adjunct alla NA in E1–E2; possibile agente iniziale in D2</td></tr>
     <tr><td class="pr-mol">Cristalloidi</td><td class="pr-dose">boli ≤<b>500 mL</b></td><td class="pr-rene">Nessuno sulla dose. Con oliguria o anuria <b>non ripetere il bolo al buio</b> <span class="prov prov-integr">integrazione</span></td><td>Solo D1–D2 con sospetto preload ridotto <span class="cor cor-2b">2b</span>&#8288;. Mai carico indiscriminato</td></tr>
     <tr><td class="pr-mol">rt-PA<span>sistemica standard</span></td><td class="pr-dose"><b>100 mg EV in 2 ore</b><br>Sotto 65 kg al massimo <b>1,5 mg/kg</b> in tutto <span class="prov prov-rcp">scheda tecnica</span> 4.2.<br><span class="dose-live" data-rtpa="1"></span></td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>PEITHO: sanguinamento extracranico 6,3% vs 1,2%; ictus 2,4% vs 0,2%</td></tr>
-    <tr><td class="pr-mol">rt-PA<span>dose ridotta</span></td><td class="pr-dose"><b>25–50 mg</b></td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>Dose ridotta considerabile per ridurre il sanguinamento <span class="cor cor-2b">2b</span>&#8288;; PEITHO-3 in corso</td></tr>
+    <tr><td class="pr-mol">rt-PA<span>dose ridotta</span></td><td class="pr-dose"><b>25–50 mg</b><br>Non oltre <b>1,5 mg/kg</b> in tutto (a 30 kg 45 mg) <span class="prov prov-rcp">scheda tecnica</span> 4.2</td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>Dose ridotta considerabile per ridurre il sanguinamento <span class="cor cor-2b">2b</span>&#8288;; PEITHO-3 in corso</td></tr>
     <tr><td class="pr-mol">Alteplase<span>CDL</span></td><td class="pr-dose"><b>5–10 mg per arteria polmonare</b> (totale studiato 4–24 mg su 2–24 h)</td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>&lt;5 mg/PA <span class="cor cor-3nb">3: No Benefit</span>. Anticoagulazione concomitante <span class="cor cor-1">1</span> <span class="loe">C-LD</span></td></tr>
     <tr><td class="pr-mol">NO inalatorio</td><td class="pr-dose">Dose <span class="verif">DA VERIFICARE</span></td><td class="pr-rene">Non applicabile: la dose stessa è <span class="verif">DA VERIFICARE</span></td><td>C2–E, per ridurre il postcarico del VD <span class="cor cor-2b">2b</span>&#8288;; endpoint primario dell'RCT negativo</td></tr>
   </tbody></table></div>
@@ -889,7 +890,8 @@ html.js.motore-ko #nomotore{display:block}
   function num(id){ var e=el(id); if(!e||e.value==="") return null; var v=parseFloat(String(e.value).replace(",",".")); return isFinite(v)?v:null; }
   function gv(id){ var e=el(id); return e?e.value:""; }
   function ck(id){ var e=el(id); return !!(e&&e.checked); }
-  function peso(){ return num("peso") || 75; }
+  /* vuoto = 75 kg; zero o lettere = 0, cioe' «controlla il peso» */
+  function peso(){ var p=num("peso"); return p===null ? (String(el("peso").value).trim()===""?75:0) : p; }
   function mlh(drug, dose){ var d=DIL[drug]; if(!d) return null; var f=d.ora?1:60; return dose*(d.ponderale?peso():1)*f/d.conc; }
   function esc(t){ return String(t); }
 
@@ -968,7 +970,7 @@ html.js.motore-ko #nomotore{display:block}
     if(s.ment){ s.ipo=true; s.ipoList.push("stato mentale alterato"); }
     if(s.map!==null && s.map<60){ s.ipo=true; s.ipoList.push("MAP "+nf(s.map,0)+" mmHg (&lt;60)"); }
     if(ck("ipScai")){ s.ipo=true; s.ipoList.push("stadio SCAI o punteggio CPES in aumento"); }
-    s.bmi = (s.alt!==null&&s.alt>0) ? s.peso/Math.pow(s.alt/100,2) : null;
+    s.bmi = (s.alt!==null&&s.alt>0&&pesoOk(s.peso)) ? s.peso/Math.pow(s.alt/100,2) : null;
     /* Peso per Cockcroft-Gault: decide il peso REALE (decisione del medico del
        03/10/2026). Le linee guida non lo dicono; lo dicono l'etichetta FDA di
        rivaroxaban (06/2025, par. 2.1: «Calculate CrCl based on actual weight»), i trial
@@ -977,7 +979,7 @@ html.js.motore-ko #nomotore{display:block}
        che la UK Kidney Association 2025 riporta come la piu' accurata nell'obeso; se
        le due cadono ai lati di una soglia, la scelta e' clinica. */
     s.pesoCG = s.peso; s.baseCG = "reale"; s.pesoAgg = null; s.clcrAgg = null; s.sogliaFra = null;
-    s.clcr = (s.eta!==null&&s.creat!==null&&s.creat>0)
+    s.clcr = (s.eta!==null&&s.creat!==null&&s.creat>0&&pesoOk(s.peso))
       ? ((140-s.eta)*s.peso*(s.sesso==="f"?0.85:1))/(72*s.creat) : null;
     if(s.clcr!==null && s.bmi!==null && s.bmi>=30 && s.alt!==null && s.alt>0 && s.sesso){
       var ibw = (s.sesso==="f" ? 45.5 : 50) + 0.9*(s.alt-152.4);
@@ -1180,6 +1182,11 @@ html.js.motore-ko #nomotore{display:block}
      Arrotondata per difetto: e' un massimo. */
   function rtpaTot(p){ return p<65 ? Math.floor(1.5*p+1e-9) : 100; }
   function pesoOk(p){ return p>=25 && p<=250; }
+  function rtpaAcc(p){ return Math.floor(Math.min(50,0.6*p)+1e-9); }
+  /* Dose ridotta, 25-50 mg: non supera mai la dose piena della scheda (conta sotto 34 kg). */
+  function rtpaRid(s){ return "25–"+(pesoOk(s.peso)?Math.min(50,rtpaTot(s.peso)):50)+" mg"; }
+  function ridNota(s){ return pesoOk(s.peso)&&rtpaTot(s.peso)<50 ? " (di norma 25–50 mg; a "+nf(s.peso)+" kg non oltre 1,5 mg/kg in tutto "+RCPP+" 4.2)" : ""; }
+  function perKg(s){ return pesoOk(s.peso) ? " per "+nf(s.peso,0)+" kg" : ""; }
   function doseNo(catetere){
     return "<strong>Dose non mostrata</strong>: trombolisi controindicata in questo paziente."+
       (catetere?" <strong>Alteplase da catetere: solo se lo decide il team.</strong> Nessuna delle due linee guida dice se sia vietato anche così; la AHA/ACC 2026 confronta catetere e trombectomia solo in chi non ha controindicazioni alla trombolisi (p. e1011).":"")+
@@ -1303,7 +1310,7 @@ html.js.motore-ko #nomotore{display:block}
     var h='<div class="subsection-label">Riperfusione — c\'è indicazione?</div>';
     var lisiBlock = s.ctAss>0
       ? "<br><span class='prov prov-integr'>integrazione</span> "+contaCt(s.ctAss,"assolut",s.ctAssVia)+": la lisi sistemica esce dal tavolo, "+(cat==="E2"?"discuti subito in PERT il VA-ECMO.":"resta l'opzione meccanica.")
-      : (s.ctRel>0 ? "<br><span class='prov prov-integr'>integrazione</span> "+contaCt(s.ctRel,"relativ",s.ctRelVia)+": valuta la dose ridotta (25–50 mg) "+A2B+" "+loe("C-LD")+" e discuti in PERT." : "");
+      : (s.ctRel>0 ? "<br><span class='prov prov-integr'>integrazione</span> "+contaCt(s.ctRel,"relativ",s.ctRelVia)+": valuta la dose ridotta ("+rtpaRid(s)+") "+A2B+" "+loe("C-LD")+" e discuti in PERT." : "");
     lisiBlock += schedaRtpa(s);
     if(cat==="A"||cat==="B"||cat==="C1"){
       h+=step("stop","✗","Nessuna terapia avanzata — e la trombolisi è dannosa",
@@ -1326,7 +1333,7 @@ html.js.motore-ko #nomotore{display:block}
         (s.ctAss>0?"In C3 anche la trombectomia meccanica è a incertezza dichiarata "+A2B+" "+loe("C-LD"):"In C3 tutte le opzioni sono a incertezza dichiarata: trombolisi sistemica "+A2B+" "+loe("C-LD")+", CDL "+A2B+" "+loe("C-LD")+", MT "+A2B+" "+loe("C-LD"))+". Embolectomia chirurgica "+A3NB+" "+loe("C-EO")+". Il trasferimento a un centro con terapie avanzate <em>può</em> essere considerato "+A2B+" "+loe("C-LD")+"."+lisiBlock+
         (s.clot?"<br><strong>Clot-in-transit</strong>: qui le terapie avanzate rispetto alla sola anticoagulazione diventano ragionevoli "+A2A+" "+loe("C-LD")+".":"")+
         (disponibile("mt")?"":nonInSede(s.ctAss>0?"trombectomia meccanica":"CDL/trombectomia meccanica")),
-        s.ctAss>0?doseNo(true):"Se scegli la lisi: "+doseRtpa(s)+".<br>Oppure dose ridotta <b>25–50 mg</b> "+A2B+" "+loe("C-LD")+". PEITHO in questa popolazione: sanguinamento extracranico 6,3% vs 1,2%, ictus 2,4% vs 0,2%.");
+        s.ctAss>0?doseNo(true):"Se scegli la lisi: "+doseRtpa(s)+".<br>Oppure dose ridotta <b>"+rtpaRid(s)+"</b>"+ridNota(s)+" "+A2B+" "+loe("C-LD")+". PEITHO in questa popolazione: sanguinamento extracranico 6,3% vs 1,2%, ictus 2,4% vs 0,2%.");
       h+=step("esc","2","Il trigger che cambia tutto",
         "In C3 una <strong>MAP &lt;80 mmHg</strong> identifica i pazienti che potrebbero richiedere escalation "+A2A+" "+loe("B-NR")+
         (s.map!==null?" — nel tuo paziente la MAP è <strong>"+nf(s.map,0)+" mmHg</strong>"+(s.map<80?": sei già oltre la soglia.":"."):" (inserisci PAS e PAD per calcolarla).")+
@@ -1338,7 +1345,7 @@ html.js.motore-ko #nomotore{display:block}
         (s.ctAss>0?"":"Trombolisi sistemica <em>può essere considerata</em> per prevenire l'ulteriore deterioramento "+A2B+" "+loe("C-LD")+"; ")+(s.ctAss>0?"Trombectomia meccanica ":"CDL e trombectomia meccanica ")+A2B+" "+loe("B-NR")+"; embolectomia chirurgica "+A2B+" "+loe("C-LD")+". La scelta si fa in PERT."+lisiBlock+
         (s.clot?"<br><strong>Clot-in-transit</strong>: terapie avanzate ragionevoli rispetto alla sola anticoagulazione "+A2A+" "+loe("C-LD")+".":"")+
         (disponibile("mt")?"":nonInSede(s.ctAss>0?"trombectomia meccanica":"CDL/trombectomia meccanica")),
-        s.ctAss>0?doseNo(true):doseRtpa(s)+".<br>Oppure <b>25–50 mg</b> a dose ridotta "+A2B+" · CDL: <b>alteplase 5–10 mg per arteria polmonare</b> (&lt;5 mg/PA "+A3NB+" "+loe("B-NR")+"), con anticoagulazione concomitante "+A1+" "+loe("C-LD")+"");
+        s.ctAss>0?doseNo(true):doseRtpa(s)+".<br>Oppure <b>"+rtpaRid(s)+"</b> a dose ridotta"+ridNota(s)+" "+A2B+" · CDL: <b>alteplase 5–10 mg per arteria polmonare</b> (&lt;5 mg/PA "+A3NB+" "+loe("B-NR")+"), con anticoagulazione concomitante "+A1+" "+loe("C-LD")+"");
       h+=step("esc","2",s.ctAss>0?"Dopo la procedura, il letto cambia":"Se trombolizzi o fai CDL, il letto cambia",
         (s.ctAss>0?"Se il team sceglie la CDL, il paziente va":"Chi riceve trombolisi sistemica o CDL va")+" ricoverato in unità di monitoraggio ravvicinato — ICU o livello intermedio — per sorvegliare gli eventi avversi "+A1+" "+loe("C-EO")+". Dopo trombectomia meccanica in paziente stabile è ragionevole un livello di cura con telemetria continua e personale esperto nelle complicanze del device "+A2A+" "+loe("B-R")+" (in PEERLESS oltre il 60% dei pazienti MT è stato gestito fuori dall'ICU).", null);
       return h;
@@ -1347,7 +1354,7 @@ html.js.motore-ko #nomotore{display:block}
       h+=step("esc","1",s.ctAss>0?"La trombolisi sistemica qui è controindicata: trombectomia o embolectomia":"È l'unica categoria in cui tutto arriva a 2a — scegli e parti",
         (s.ctAss>0?"":"Trombolisi sistemica + anticoagulazione, se il rischio emorragico è accettabile "+A2A+" "+loe("C-LD")+" · CDL "+A2A+" "+loe("C-LD")+" · ")+(s.ctAss>0?"Trombectomia":"trombectomia")+" meccanica "+A2A+" "+loe("B-NR")+" · embolectomia chirurgica "+A2A+" "+loe("B-NR")+". La scelta dipende dal rischio emorragico e da che cosa hai in sede."+lisiBlock+
         (disponibile("mt")?"":nonInSede((s.ctAss>0?"":"CDL, ")+"trombectomia meccanica ed embolectomia chirurgica")),
-        (s.ctAss>0?doseNo(true):doseRtpa(s)+".<br>Dose ridotta <b>25–50 mg</b> "+A2B+" "+loe("C-LD")+" · CDL: <b>alteplase 5–10 mg per arteria polmonare</b>")+"<br>FLAME (categoria E1, N=115): endpoint composito 17% vs 63,9%, mortalità 1,9% vs 29,5% con trombectomia meccanica.");
+        (s.ctAss>0?doseNo(true):doseRtpa(s)+".<br>Dose ridotta <b>"+rtpaRid(s)+"</b>"+ridNota(s)+" "+A2B+" "+loe("C-LD")+" · CDL: <b>alteplase 5–10 mg per arteria polmonare</b>")+"<br>FLAME (categoria E1, N=115): endpoint composito 17% vs 63,9%, mortalità 1,9% vs 29,5% con trombectomia meccanica.");
       h+=step("stop","2","Non spostarlo prima di averlo stabilizzato",
         "Nei pazienti instabili di categoria E il trasferimento interospedaliero prima della stabilizzazione è <strong>dannoso</strong> "+A3H+" "+loe("C-EO")+"."+(s.ctAss>0&&!disponibile("mt")?"":" Una terapia salvavita disponibile in loco non va ritardata in attesa del trasporto."), null);
       return h;
@@ -1355,7 +1362,7 @@ html.js.motore-ko #nomotore{display:block}
     if(cat==="E2"){
       h+=step(s.ctAss>0?"stop":"esc","1",s.ctAss>0?"Supporto meccanico: la trombolisi sistemica qui è controindicata":"Trombolisi sistemica e supporto meccanico",
         (s.ctAss>0?"":"In E2 resta ragionevole la <strong>trombolisi sistemica</strong> "+A2A+" "+loe("C-LD")+". ")+"CDL e trombectomia meccanica: <strong>N/A</strong> — non studiate in questa categoria. L'embolectomia chirurgica in E2 <strong>senza</strong> supporto circolatorio meccanico non è raccomandata "+A3NB+" "+loe("B-NR")+"."+lisiBlock,
-        s.ctAss>0?doseNo(false):doseRtpa(s)+".<br>Oppure dose ridotta 25–50 mg "+A2B);
+        s.ctAss>0?doseNo(false):doseRtpa(s)+".<br>Oppure dose ridotta "+rtpaRid(s)+ridNota(s)+" "+A2B);
       h+=step("esc","2","VA-ECMO",
         "Nello shock cardiogeno refrattario è ragionevole istituire il VA-ECMO, se le risorse lo consentono, per stabilizzare emodinamica e ossigenazione "+A2A+" "+loe("B-NR")+". Sul VA-ECMO l'anticoagulazione sistemica va <strong>continuata</strong> in assenza di sanguinamento "+A1+" "+loe("B-NR")+", rivalutando il bilancio di continuo — le complicanze emorragiche sono più frequenti di quelle trombotiche. L'utilità di terapie avanzate aggiuntive in chi è già su ECMO non è ben stabilita "+A2B+" "+loe("C-LD")+"."+
         (disponibile("ecmo")?"":nonInSede("VA-ECMO e cardiochirurgia")), null);
@@ -1373,7 +1380,7 @@ html.js.motore-ko #nomotore{display:block}
       h+=step("","1","Vasopressori e inotropi: raccomandati",
         "Nello shock cardiogeno da EP (categorie D2–E2) l'uso di vasopressori e/o inotropi è raccomandato per migliorare gittata cardiaca e perfusione sistemica "+A1+" "+loe("C-LD")+". La noradrenalina è l'agente di scelta; oltre i 15 µg/min le resistenze polmonari possono aumentare — <strong>aggiungi un secondo vasopressore invece di salire</strong>.",
         "<b>Noradrenalina</b> 0,05–0,5 µg/kg/min, 8 mg in 50 mL → <span class='dose-live' data-drug='noradrenalina' data-dose='0.05-0.5'></span>"+
-        "<br>soglia dei <b>15 µg/min</b> = <span class='dose-live' data-drug='noradrenalina' data-dose='"+(15/(s.peso||75)).toFixed(4)+"'></span> per "+nf(s.peso,0)+" kg (≈ "+nf(15/(s.peso||75),2)+" µg/kg/min)"+
+        ""+(pesoOk(s.peso)?"<br>soglia dei <b>15 µg/min</b> = <span class='dose-live' data-drug='noradrenalina' data-dose='"+(15/(s.peso||75)).toFixed(4)+"'></span> per "+nf(s.peso,0)+" kg (≈ "+nf(15/(s.peso||75),2)+" µg/kg/min)":"")+
         "<br><b>Dobutamina</b> fino a 10 µg/kg/min, 250 mg in 50 mL → <span class='dose-live' data-drug='dobutamina' data-dose='2-10'></span>"+
         (cat==="D2"?" — in categoria D2 può essere l'agente iniziale":" — adjunct alla noradrenalina in E1–E2")+
         "<br><span class='verif'>DA VERIFICARE</span> queste dosi derivano da studi di supporto citati nel testo (dobutamina: 1 studio su 10 pazienti), non da una tabella posologica formale della linea guida.");
@@ -1641,7 +1648,7 @@ html.js.motore-ko #nomotore{display:block}
     if(cat==="ALTO"){
       h+=step("","1","UFH endovena, con bolo peso-adattato, senza ritardo",
         "Nell'EP ad alto rischio è raccomandato iniziare l'anticoagulazione con <strong>eparina non frazionata</strong>, incluso un bolo peso-adattato, senza ritardo <span class='cor cor-1'>I</span> <span class='loe'>C</span>. L'UFH è la scelta qui — e non l'EBPM — perché il paziente è instabile o prossimo alla decompensazione e la riperfusione primaria è probabile: serve un anticoagulante a emivita breve e reversibile.",
-        "<b>Bolo 80 UI/kg EV</b> → <span class='dose-live' data-perkg='80' data-unit='UI'></span> per "+nf(s.peso,0)+" kg, poi infusione da <b>18 UI/kg/h</b> → <span class='dose-live' data-ufhinf='1'></span> "+RCPP+", titolata sull'aPTT (nomogramma completo nella sezione «Dosi peso-adattate»): sotto 35 s nuovo bolo da 80 UI/kg e +4 UI/kg/h; 35–45 s bolo da 40 UI/kg e +2; <b>46–70 s è il range terapeutico</b>; 71–90 s −2; oltre 90 s stop di 1 ora poi −3 UI/kg/h.<br>L'UFH <b>può</b> essere somministrata durante l'infusione continua di alteplase, ma <b>va sospesa</b> durante streptochinasi o urochinasi.");
+        "<b>Bolo 80 UI/kg EV</b> → <span class='dose-live' data-perkg='80' data-unit='UI'></span>"+perKg(s)+", poi infusione da <b>18 UI/kg/h</b> → <span class='dose-live' data-ufhinf='1'></span> "+RCPP+", titolata sull'aPTT (nomogramma completo nella sezione «Dosi peso-adattate»): sotto 35 s nuovo bolo da 80 UI/kg e +4 UI/kg/h; 35–45 s bolo da 40 UI/kg e +2; <b>46–70 s è il range terapeutico</b>; 71–90 s −2; oltre 90 s stop di 1 ora poi −3 UI/kg/h.<br>L'UFH <b>può</b> essere somministrata durante l'infusione continua di alteplase, ma <b>va sospesa</b> durante streptochinasi o urochinasi.");
       h+=step("","2","Dopo la stabilizzazione: passaggio all'orale",
         "Una volta riperfuso e stabilizzato, il paziente passa dal parenterale all'orale come nel rischio intermedio o basso. I pazienti ad alto rischio erano <strong>esclusi</strong> dai trial di fase III sui NOAC: il momento esatto del passaggio non è definito dall'evidenza e resta un giudizio clinico. Vanno comunque rispettate le specifiche della fase iniziale: dose più alta di apixaban per 1 settimana o di rivaroxaban per 3 settimane, oppure almeno 5 giorni di eparina prima di dabigatran o edoxaban.", null);
       return h;
@@ -1676,7 +1683,7 @@ html.js.motore-ko #nomotore{display:block}
     h+=step("","3","Quale orale, in questo paziente", scelta+(note.length?"<br><br>"+note.join("<br><br>"):""),
       "<b>Apixaban</b> 10 mg ×2/die × 7 gg → 5 mg ×2/die (AMPLIFY) · <b>Rivaroxaban</b> 15 mg ×2/die × 21 gg → 20 mg ×1/die (EINSTEIN-PE)"+
       "<br><b>Dabigatran</b> 150 mg ×2/die dopo ≥5 giorni di parenterale (RE-COVER) · <b>Edoxaban</b> 60 mg ×1/die dopo ≥5 giorni di parenterale, ridotto a <b>30 mg</b> se ClCr 30–50 mL/min o <b>peso &lt;60 kg</b> (Hokusai-VTE)"+
-      ((s.peso<60)?"<br><span class='prov prov-fonte'>in questo paziente</span> Peso "+nf(s.peso,0)+" kg: se scegli edoxaban, la dose è <b>30 mg ×1/die</b>.":"")+
+      ((pesoOk(s.peso)&&s.peso<60)?"<br><span class='prov prov-fonte'>in questo paziente</span> Peso "+nf(s.peso,0)+" kg: se scegli edoxaban, la dose è <b>30 mg ×1/die</b>.":"")+
       "<br><span class='prov prov-fonte'>Suppl. Tab. 8</span> Regimi dei trial di fase III, gli stessi approvati.");
     h+=step("","4","Se scegli il VKA",
       "Quando si usa un VKA, la sovrapposizione con l'anticoagulante parenterale è raccomandata fino al raggiungimento di un <strong>INR di 2,5 (range 2,0–3,0)</strong> <span class='cor cor-1'>I</span> <span class='loe'>A</span>: almeno 5 giorni e finché l'INR è stato fra 2,0 e 3,0 per <strong>due giorni consecutivi</strong>.",
@@ -1687,7 +1694,7 @@ html.js.motore-ko #nomotore{display:block}
   /* ── ESC · riperfusione ── */
   function escReperf(cat, s){
     var h='<div class="subsection-label">Riperfusione</div>';
-    var acc = Math.min(50, 0.6*(s.peso||75));
+    var acc = rtpaAcc(s.peso);
     var doseLisi = s.ctAss>0 ? doseNo(true) : doseRtpa(s)+".<br>È il regime di riferimento, preferito alle infusioni prolungate di streptochinasi e urochinasi"+
       "<br>Regime accelerato <b>0,6 mg/kg in 15 min, massimo 50 mg</b> = <b>"+(pesoOk(s.peso)?nf(acc,0)+" mg</b> per "+nf(s.peso)+" kg":"controlla il peso</b>")+" — <em>non</em> ufficialmente approvato, usato nell'instabilità emodinamica estrema come l'arresto cardiaco"+
       "<br><span class='prov prov-fonte'>nota</span> ESC 2019: i dati preliminari sull'rt-PA a dose ridotta <strong>necessitano di conferma</strong> prima di poter essere raccomandati. È una differenza rispetto ad AHA/ACC 2026, che la considera <span class='cor cor-2b'>IIb</span>.";
@@ -1757,7 +1764,7 @@ html.js.motore-ko #nomotore{display:block}
         "Noradrenalina e/o dobutamina <strong>vanno considerate</strong> nei pazienti con EP ad alto rischio <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>. La noradrenalina migliora l'interazione sistolica ventricolare e la perfusione coronarica senza modificare le resistenze polmonari; il suo uso va <strong>limitato allo shock cardiogeno</strong>. La dobutamina aumenta l'inotropismo destro e abbassa le pressioni di riempimento, ma può aggravare l'ipotensione se usata da sola senza vasopressore e può innescare aritmie; inoltre, aumentando l'indice cardiaco, può peggiorare il mismatch ventilo-perfusorio ridistribuendo il flusso verso i vasi non ostruiti.",
         "<b>Noradrenalina 0,2–1,0 µg/kg/min</b>, 8 mg in 50 mL → <span class='dose-live' data-drug='noradrenalina' data-dose='0.2-1.0'></span>"+
         "<br><b>Dobutamina 2–20 µg/kg/min</b>, 250 mg in 50 mL → <span class='dose-live' data-drug='dobutamina' data-dose='2-20'></span>"+
-        "<br><span class='prov prov-integr'>nota AHA/ACC 2026</span> Oltre <b>15 µg/min</b> di noradrenalina — per "+nf(s.peso,0)+" kg circa "+nf(15/(s.peso||75),2)+" µg/kg/min — le resistenze polmonari possono aumentare: conviene aggiungere un secondo vasopressore invece di continuare a salire. Non è nella Tabella 9 ESC.");
+        "<br><span class='prov prov-integr'>nota AHA/ACC 2026</span> Oltre <b>15 µg/min</b> di noradrenalina "+(pesoOk(s.peso)?"— per "+nf(s.peso,0)+" kg circa "+nf(15/(s.peso||75),2)+" µg/kg/min — ":"")+"le resistenze polmonari possono aumentare: conviene aggiungere un secondo vasopressore invece di continuare a salire. Non è nella Tabella 9 ESC.");
       h+=step("warn","3","Quello che <em>non</em> ha evidenza",
         "<strong>Levosimendan</strong>: in teoria ripristina l'accoppiamento ventricolo-arterioso combinando vasodilatazione polmonare e aumento della contrattilità destra, ma <strong>nessuna evidenza di beneficio clinico</strong> è disponibile. <strong>Vasodilatatori sistemici</strong>: abbassano pressione e resistenze polmonari ma peggiorano l'ipotensione, perché per via endovenosa non sono selettivi per il circolo polmonare. <strong>Ossido nitrico inalatorio</strong>: piccoli studi suggeriscono un miglioramento emodinamico e degli scambi, ma a oggi <strong>non esiste evidenza di efficacia o sicurezza clinica</strong>.", null);
     }
@@ -1771,7 +1778,7 @@ html.js.motore-ko #nomotore{display:block}
   function escMonitor(cat, s, dest){
     var h='<div class="subsection-label">Monitoraggio e follow-up immediato</div>';
     if(dest.k==="casa"){
-      h+=step("","1","Le tre condizioni sono soddisfatte — cosa serve perché regga",
+      h+=step("","1",dest.consulta?"Rischio basso: che cosa serve per la dimissione precoce":"Le tre condizioni sono soddisfatte — cosa serve perché regga",
         "La dimissione precoce va considerata <span class='cor cor-2a'>IIa</span> <span class='loe'>A</span> quando sono soddisfatti tre insiemi di criteri: rischio basso di morte precoce o complicanze; assenza di comorbilità serie o condizioni aggravanti che impongano il ricovero; possibilità reale di assistenza ambulatoriale e di terapia anticoagulante, considerando l'aderenza attesa del paziente e ciò che il sistema sanitario e la sua rete sociale possono offrire.",
         "Nelle coorti prospettiche di pazienti trattati a domicilio, a 3 mesi: recidiva tromboembolica <b>1,75%</b>, sanguinamento maggiore <b>1,43%</b>, morte <b>2,83%</b>.");
       h+=step("warn","2","Prima di firmare: escludi disfunzione del VD e trombi destri",
@@ -1925,7 +1932,7 @@ html.js.motore-ko #nomotore{display:block}
     var h='<div class="subsection-label">Sequenza di emergenza <span style="font-size:11px;font-weight:400;color:var(--text-muted)">(Suppl. Fig. 1)</span></div>';
     h+=step("stop","1","Sei cose insieme, prima della TC",
       (s.acAss?"<strong>1 · Eparina: NO.</strong> Hai segnato un sanguinamento in atto: è una controindicazione assoluta all'anticoagulante. Vedi «filtro cavale», sotto.<br>":
-      "<strong>1 · Eparina 80 UI/kg EV</strong> → <span class='dose-live' data-perkg='80' data-unit='UI'></span> per "+nf(s.peso,0)+" kg, subito, senza aspettare la conferma.<br>")+
+      "<strong>1 · Eparina 80 UI/kg EV</strong> → <span class='dose-live' data-perkg='80' data-unit='UI'></span>"+perKg(s)+", subito, senza aspettare la conferma.<br>")+
       "<strong>2 · ECG</strong>: escludere una sindrome coronarica acuta, cercare i segni di sovraccarico destro.<br>"+
       "<strong>3 · Ecocardiografia</strong>: escludere le cause cardiache alternative e confermare la disfunzione del VD — nel paziente altamente instabile l'evidenza ecocardiografica di disfunzione destra <strong>basta</strong> per andare alla riperfusione senza altri test.<br>"+
       "<strong>4 · Ossigeno</strong> e <strong>Ringer lattato o fisiologica 200–500 mL EV</strong>.<br>"+
@@ -2031,7 +2038,7 @@ html.js.motore-ko #nomotore{display:block}
     switch(id){
       case "ufh":
         if(!d && c>30) return null;
-        return {m:"UFH", lvl:"warn", t:"nessun aggiustamento, ed è <b>l’eparina indicata</b> a questa clearance — bolo <b>"+nf(80*p,0)+" UI</b>, poi titolazione sull’aPTT "+FNT+". <b>Contrasto:</b> la scheda tecnica la controindica nelle «patologie renali gravi», senza dare una soglia (4.3); prevale la linea guida. <b>Potassio</b> prima e durante (4.4) "+RCPP};
+        return {m:"UFH", lvl:"warn", t:"nessun aggiustamento, ed è <b>l’eparina indicata</b> a questa clearance — bolo <b>"+(pesoOk(p)?nf(80*p,0)+" UI":"80 UI/kg (controlla il peso)")+"</b>, poi titolazione sull’aPTT "+FNT+". <b>Contrasto:</b> la scheda tecnica la controindica nelle «patologie renali gravi», senza dare una soglia (4.3); prevale la linea guida. <b>Potassio</b> prima e durante (4.4) "+RCPP};
       case "enox":
         if(d||c<15) return {m:"Enoxaparina", lvl:"stop", t:"<b>non raccomandata</b> qui: passa all’UFH "+RCPP};
         if(c<30) return {m:"Enoxaparina", lvl:"warn", t:"<b>"+nf(1*p,0)+" mg sc 1×/die</b> — 1 mg/kg in monosomministrazione, non 1 mg/kg ×2 né 1,5 mg/kg "+RCPP};
@@ -2084,7 +2091,9 @@ html.js.motore-ko #nomotore{display:block}
     var boxes=document.querySelectorAll(".renelive"), p=s.peso;
     var c=s.clcr, d=(s.dial==="si");
     var testa;
-    if(c===null && !d)
+    if(!pesoOk(p))
+      testa='<div class="rl-h">Rene'+(d?' <b>dialisi</b>':'')+' <span class="rl-w">— <b>controlla il peso</b>: fuori da 25–250 kg la clearance non si calcola</span></div>';
+    else if(c===null && !d)
       testa='<div class="rl-h">Rene <span class="rl-w">— compila <b>età</b>, <b>sesso</b> e <b>creatinina</b> nel blocco 1 e qui compaiono le dosi renali di questo paziente</span></div>';
     else if(c===null)
       testa='<div class="rl-h">Rene <b>dialisi</b> <span class="rl-w">clearance non stimabile: manca età, sesso o creatinina</span></div>';
@@ -2113,38 +2122,39 @@ html.js.motore-ko #nomotore{display:block}
 
   function updateDoses(){
     var p=peso();
-    el("pesoEco").textContent="velocità calcolate per "+nf(p,0)+" kg";
+    var ok=pesoOk(p), NO="peso?";
+    el("pesoEco").textContent=ok?"velocità calcolate per "+nf(p,0)+" kg":"controlla il peso: 25–250 kg";
+    el("pesoEco").style.color=ok?"":"var(--accent-red)";
     el("footPeso").textContent=nf(p,0)+" kg";
     var nodes=document.querySelectorAll("[data-drug]");
     for(var i=0;i<nodes.length;i++){
       var n=nodes[i], drug=n.getAttribute("data-drug"), raw=n.getAttribute("data-dose"), parts=raw.split("-");
-      if(parts.length===2) n.textContent=nf(mlh(drug,parseFloat(parts[0])))+"–"+nf(mlh(drug,parseFloat(parts[1])))+" mL/h";
+      if(!ok) n.textContent=NO;
+      else if(parts.length===2) n.textContent=nf(mlh(drug,parseFloat(parts[0])))+"–"+nf(mlh(drug,parseFloat(parts[1])))+" mL/h";
       else n.textContent=nf(mlh(drug,parseFloat(parts[0])))+" mL/h";
     }
     var pk=document.querySelectorAll("[data-perkg]");
     for(var w=0;w<pk.length;w++){
       var e2=pk[w], per=parseFloat(e2.getAttribute("data-perkg")), un=e2.getAttribute("data-unit")||"mg";
       var dec=(un==="mg")?0:0;
-      e2.textContent=nf(per*p,dec)+" "+un;
+      e2.textContent=ok?nf(per*p,dec)+" "+un:NO;
     }
     /* Infusione di UFH: scheda tecnica dell'eparina sodica, 4.2 — 18 UI/kg/h,
        fra 1000 e 2000 UI/h. Fuori da quell'intervallo i due dati della scheda
        non stanno insieme: si dicono entrambi, senza scegliere. */
     var ui=document.querySelectorAll("[data-ufhinf]"), vi=18*p;
     for(var u=0;u<ui.length;u++){
-      ui[u].textContent = nf(vi,0)+" UI/h"+(vi>2000?" (oltre i 2000 UI/h della scheda: decide il centro)":(vi<1000?" (sotto i 1000 UI/h della scheda: decide il centro)":""));
+      ui[u].textContent = !ok ? NO : nf(vi,0)+" UI/h"+(vi>2000?" (oltre i 2000 UI/h della scheda: decide il centro)":(vi<1000?" (sotto i 1000 UI/h della scheda: decide il centro)":""));
     }
     var fd=document.querySelectorAll("[data-fonda]");
     for(var f=0;f<fd.length;f++){
-      fd[f].textContent = (p<50?"5 mg":(p<=100?"7,5 mg":"10 mg"))+" (peso "+nf(p,0)+" kg)";
+      fd[f].textContent = !ok ? NO : (p<50?"5 mg":(p<=100?"7,5 mg":"10 mg"))+" (peso "+nf(p,0)+" kg)";
     }
     var rt=document.querySelectorAll("[data-rtpa]");
     for(var a=0;a<rt.length;a++) rt[a].textContent=pesoOk(p)?"Per "+nf(p)+" kg: "+rtpaTot(p)+" mg":"Controlla il peso";
     var mgs=document.querySelectorAll("[data-mg]");
     for(var m=0;m<mgs.length;m++){
-      var q=mgs[m], perkg=parseFloat(q.getAttribute("data-mg")), cap=parseFloat(q.getAttribute("data-cap"));
-      var tot=perkg*p; if(isFinite(cap)) tot=Math.min(tot,cap);
-      q.textContent=pesoOk(p)?nf(tot,0)+" mg per "+nf(p)+" kg":"controlla il peso";
+      mgs[m].textContent=pesoOk(p)?rtpaAcc(p)+" mg per "+nf(p)+" kg":"controlla il peso";
     }
   }
   var ESC_CLS={ALTO:"E",IH:"D",IL:"C",BASSO:"B"}, ESC_TXT={ALTO:"ALTO",IH:"INT-ALTO",IL:"INT-BASSO",BASSO:"BASSO"};
@@ -2197,6 +2207,7 @@ html.js.motore-ko #nomotore{display:block}
 
     /* alert */
     var a=[];
+    if(!pesoOk(s.peso)) a.push('<div class="al al-red"><b>Controlla il peso.</b> '+nf(s.peso,2)+' kg è fuori da 25–250 kg: dosi a peso, BMI e clearance non si calcolano, e le cautele legate al rene possono mancare.</div>');
     if(r.missing.length) a.push('<div class="al al-gray"><b>Dati mancanti:</b> '+r.missing.join(" · ")+'. La categoria mostrata è provvisoria: in caso di dubbio è stata scelta la lettura più prudente.</div>');
     for(var i=0;i<r.note.length;i++){
       if(r.note[i]==="VDFLAG"){
@@ -2251,7 +2262,9 @@ html.js.motore-ko #nomotore{display:block}
       else if(manual && !navKey)
         head='<div class="al al-gray" style="margin-bottom:12px">Consultazione della categoria <b>'+manual+'</b> — nessun paziente inserito.</div>';
       el("planT").textContent = esc ? ("Il piano — "+(ESC_LBL[show]||show)) : ("Il piano — categoria "+show);
-      el("plan").innerHTML=head+planFor(show,s,manual&&manual!==navKey?(esc?destinazioneEsc(show,s):destinazione(show,s)):dest);
+      var dPiano=dest;
+      if(manual&&manual!==navKey){ dPiano=esc?destinazioneEsc(show,s):destinazione(show,s); dPiano.consulta=true; }
+      el("plan").innerHTML=head+planFor(show,s,dPiano);
       var bb=el("btnBack"); if(bb) bb.addEventListener("click",function(){manual=null;render();goToLater(el("stagePlan"));});
     } else {
       el("planT").textContent="Il piano";
