@@ -566,6 +566,15 @@ html.js.motore-ko #nomotore{display:block}
       <div class="box box-accent" style="margin-bottom:0"><span class="prov prov-fonte">Fonte</span>
         Elenco testuale della <strong>Tabella 10 ESC 2019</strong>. La linea guida AHA/ACC 2026 non pubblica una lista propria e parla solo di «rischio emorragico accettabile»: questa resta quindi la lista di riferimento anche quando lavori in modalità AHA.
       </div>
+      <div class="box box-warn" id="solo_scheda" style="margin-bottom:0"><span class="prov prov-rcp">scheda tecnica</span>
+        <strong>La scheda tecnica dell'alteplase (4.3) vieta più casi della Tab. 10.</strong> Sulle controindicazioni lo strumento segue la linea guida.
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li><strong>Qui relative, lì controindicazioni</strong>: TIA nei 6 mesi precedenti; anticoagulante orale efficace (per es. AVK con INR &gt;1,3); puntura recente di un vaso non comprimibile; ipertensione grave non controllata; epatopatia grave, compresi insufficienza epatica, cirrosi e ipertensione portale; endocardite; ulcera attiva.</li>
+          <li><strong>Più a lungo</strong>: chirurgia maggiore o trauma grave, <strong>3 mesi</strong> (Tab. 10: 3 settimane); parto, <strong>10 giorni</strong> (Tab. 10: prima settimana, relativa).</li>
+          <li><strong>Qui non ci sono</strong>: sanguinamento grave recente; disturbo significativo della coagulazione, in atto o negli ultimi 6 mesi; qualsiasi danno del sistema nervoso centrale, anche passato (per es. aneurisma, chirurgia cerebrale o spinale); pericardite; pancreatite acuta; varici esofagee; epatite attiva; aneurisma arterioso o malformazioni vascolari; neoplasia a rischio emorragico; allergia al farmaco. Lo strumento non li chiede: se ce n'è uno, decide il medico.</li>
+          <li><strong>Urochinasi</strong>: ha un elenco suo (4.3), per es. gravidanza, ClCr &lt;30, chirurgia maggiore negli ultimi 2 mesi.</li>
+        </ul>
+      </div>
     </div>
   </details>
 
@@ -677,7 +686,7 @@ html.js.motore-ko #nomotore{display:block}
     <tr><td class="pr-mol">Noradrenalina</td><td class="pr-dose">≤<b>15 µg/min</b> = effetto minimo sulle resistenze polmonari — con 8 mg in 50 mL: <span class="dose-live" data-drug="noradrenalina" data-dose="0.05-0.5"></span> per 0,05–0,5 µg/kg/min</td><td class="pr-rene">Nessun aggiustamento, si titola sull'effetto; cautela nella disfunzione renale severa (scheda tecnica di noradrenalina, 4.4) <span class="prov prov-rcp">scheda tecnica</span></td><td>Oltre 15 µg/min <strong>aggiungi un secondo vasopressore</strong> invece di salire</td></tr>
     <tr><td class="pr-mol">Dobutamina</td><td class="pr-dose">fino a <b>10 µg/kg/min</b> — con 250 mg in 50 mL: <span class="dose-live" data-drug="dobutamina" data-dose="2-10"></span></td><td class="pr-rene">Nessun aggiustamento indicato; effetto della compromissione renale «non noto», da monitorare (scheda tecnica di dobutamina, 4.4) <span class="prov prov-rcp">scheda tecnica</span></td><td>Adjunct alla NA in E1–E2; possibile agente iniziale in D2</td></tr>
     <tr><td class="pr-mol">Cristalloidi</td><td class="pr-dose">boli ≤<b>500 mL</b></td><td class="pr-rene">Nessuno sulla dose. Con oliguria o anuria <b>non ripetere il bolo al buio</b> <span class="prov prov-integr">integrazione</span></td><td>Solo D1–D2 con sospetto preload ridotto <span class="cor cor-2b">2b</span>&#8288;. Mai carico indiscriminato</td></tr>
-    <tr><td class="pr-mol">rt-PA<span>sistemica standard</span></td><td class="pr-dose"><b>100 mg EV in 2 ore</b></td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>PEITHO: sanguinamento extracranico 6,3% vs 1,2%; ictus 2,4% vs 0,2%</td></tr>
+    <tr><td class="pr-mol">rt-PA<span>sistemica standard</span></td><td class="pr-dose"><b>100 mg EV in 2 ore</b><br>Sotto 65 kg al massimo <b>1,5 mg/kg</b> in tutto <span class="prov prov-rcp">scheda tecnica</span> 4.2.<br><span class="dose-live" data-rtpa="1"></span></td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>PEITHO: sanguinamento extracranico 6,3% vs 1,2%; ictus 2,4% vs 0,2%</td></tr>
     <tr><td class="pr-mol">rt-PA<span>dose ridotta</span></td><td class="pr-dose"><b>25–50 mg</b></td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>Dose ridotta considerabile per ridurre il sanguinamento <span class="cor cor-2b">2b</span>&#8288;; PEITHO-3 in corso</td></tr>
     <tr><td class="pr-mol">Alteplase<span>CDL</span></td><td class="pr-dose"><b>5–10 mg per arteria polmonare</b> (totale studiato 4–24 mg su 2–24 h)</td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>&lt;5 mg/PA <span class="cor cor-3nb">3: No Benefit</span>. Anticoagulazione concomitante <span class="cor cor-1">1</span> <span class="loe">C-LD</span></td></tr>
     <tr><td class="pr-mol">NO inalatorio</td><td class="pr-dose">Dose <span class="verif">DA VERIFICARE</span></td><td class="pr-rene">Non applicabile: la dose stessa è <span class="verif">DA VERIFICARE</span></td><td>C2–E, per ridurre il postcarico del VD <span class="cor cor-2b">2b</span>&#8288;; endpoint primario dell'RCT negativo</td></tr>
@@ -740,7 +749,7 @@ html.js.motore-ko #nomotore{display:block}
   <table class="pront">
   <thead><tr><th style="width:19%">Molecola</th><th style="width:34%">Regime</th><th style="width:17%">Rene</th><th>Nota</th></tr></thead>
   <tbody>
-    <tr><td class="pr-mol">rt-PA<span>standard</span></td><td class="pr-dose"><b>100 mg in 2 ore</b></td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>Somministrazione accelerata preferita alle infusioni prolungate di streptochinasi e urochinasi</td></tr>
+    <tr><td class="pr-mol">rt-PA<span>standard</span></td><td class="pr-dose"><b>100 mg in 2 ore</b><br>Sotto 65 kg al massimo <b>1,5 mg/kg</b> in tutto <span class="prov prov-rcp">scheda tecnica</span> 4.2.<br><span class="dose-live" data-rtpa="1"></span></td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>Somministrazione accelerata preferita alle infusioni prolungate di streptochinasi e urochinasi</td></tr>
     <tr><td class="pr-mol">rt-PA<span>accelerato</span></td><td class="pr-dose"><b>0,6 mg/kg in 15 min</b> (dose massima 50 mg) → <span class="dose-live" data-mg="0.6" data-cap="50"></span></td><td class="pr-rene">Nessun aggiustamento indicato: la scheda tecnica non nomina il rene, e l'eliminazione è prevalentemente epatica (scheda tecnica di alteplase, 5.2) <span class="prov prov-rcp">scheda tecnica</span></td><td>Regime accelerato per l'EP: <strong>non ufficialmente approvato</strong>, usato talvolta nell'instabilità emodinamica estrema come l'arresto cardiaco</td></tr>
     <tr><td class="pr-mol">Streptochinasi</td><td class="pr-dose"><b>250 000 UI</b> in 30 min come carico, poi <b>100 000 UI/h</b> per 12–24 h<br>Accelerato: <b>1,5 milioni UI in 2 h</b></td><td class="pr-rene">Nessuna scheda tecnica ufficiale, né in Italia né all'EMA <span class="verif">DA VERIFICARE</span></td><td>L'UFH <strong>va sospesa</strong> durante l'infusione</td></tr>
     <tr><td class="pr-mol">Urochinasi</td><td class="pr-dose"><b>4400 UI/kg</b> in 10 min come carico, poi <b>4400 UI/kg/h</b> per 12–24 h<br>Accelerato: <b>3 milioni UI in 2 h</b></td><td class="pr-rene"><b>Controindicata con ClCr &lt;30</b>; sopra 30 nessun aggiustamento indicato (scheda tecnica di urochinasi, 4.3) <span class="prov prov-rcp">scheda tecnica</span></td><td>L'UFH <strong>va sospesa</strong> durante l'infusione</td></tr>
@@ -838,6 +847,7 @@ html.js.motore-ko #nomotore{display:block}
     <span class="prov prov-sintesi">CTEPD</span> nota accanto ai passi della durata: questa linea guida, p. e1026 n. 5 e p. e1029; 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. <em>Eur Heart J.</em> 2022;43:3618–3731. DOI: 10.1093/eurheartj/ehac237 — Rec. Table 24A, p. 3698.<br><br>
     <span class="prov prov-fonte">Fonte</span> contenuto testuale della linea guida distillata. <span class="prov prov-integr">Integrazione</span> non presente nella linea guida: pratica clinica corrente o formula di calcolo, segnalata perché tu possa verificarla. <span class="verif">DA VERIFICARE</span> dosaggio che la linea guida non specifica: confermare su scheda tecnica o protocollo istituzionale.<br><br>
     <span class="prov prov-rcp">Eparina non frazionata</span> velocità iniziale dell'infusione, controindicazioni e potassio: scheda tecnica dell'eparina sodica (AIFA), 4.2–4.4, riletta il 23/12/2026, accanto alla linea guida.<br><br>
+    <span class="prov prov-rcp">Alteplase</span> dose sotto 65 kg, controindicazioni e parto: scheda tecnica dell'alteplase (AIFA, testo del 12/08/2026), 4.2–4.4 e 4.6, riletta il 26/12/2026; per l'urochinasi, 4.3 (AIFA, testo del 27/06/2026). Le controindicazioni seguono la ESC 2019, Tab. 10, p. 567.<br><br>
     Il calcolo di PESI, sPESI, Hestia, MAP, BMI e ClCr è eseguito localmente nel browser: nessun dato del paziente lascia il dispositivo, nessun dato viene salvato. Strumento di supporto decisionale al letto: <strong>non sostituisce il giudizio clinico</strong>, la scheda tecnica dei farmaci né la lettura integrale della linea guida.
   </div>
 
@@ -848,6 +858,7 @@ html.js.motore-ko #nomotore{display:block}
     <span class="prov prov-sintesi">ESC/ERS 2022</span> nota accanto a una riga della ESC 2019 sulla CTEPH, che resta com'era: 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. <em>Eur Heart J.</em> 2022;43:3618–3731. DOI: 10.1093/eurheartj/ehac237 — Tab. 5 p. 3637; Rec. Table 3 e testo p. 3654; testo pp. 3694–3695; Rec. Table 24A p. 3698 con la nota c a p. 3699. La nota CTEPD del passo 4 cita anche la 2026 AHA/ACC Guideline, <em>Circulation.</em> 2026;153:e977–e1051, p. e1026 n. 5 e p. e1029.<br><br>
     <strong>Un'avvertenza sulla fonte.</strong> La Tabella 8 definisce il criterio clinico come <strong>PESI classe III–V o sPESI ≥1</strong>, mentre la Figura 6 scrive «PESI classe III–IV»: il tool segue la Tabella 8, che è la tabella ufficiale di classificazione. Analogamente, per lo score di Ottawa il testo principale scrive «stadio TNM I o II» dove la Supplementary Table 13 riporta «stadio I»: entrambe le versioni sono segnalate nella tabella.<br><br>
     <span class="prov prov-rcp">Eparina non frazionata</span> velocità iniziale dell'infusione, controindicazioni e potassio: scheda tecnica dell'eparina sodica (AIFA), 4.2–4.4, riletta il 23/12/2026, accanto alla linea guida.<br><br>
+    <span class="prov prov-rcp">Alteplase</span> dose sotto 65 kg, controindicazioni e parto: scheda tecnica dell'alteplase (AIFA, testo del 12/08/2026), 4.2–4.4 e 4.6, riletta il 26/12/2026; per l'urochinasi, 4.3 (AIFA, testo del 27/06/2026). Le controindicazioni seguono la ESC 2019, Tab. 10, p. 567.<br><br>
     Il calcolo di PESI, sPESI, Hestia, Bova, FAST, MAP, BMI e ClCr è eseguito localmente nel browser: nessun dato del paziente lascia il dispositivo, nessun dato viene salvato. Strumento di supporto decisionale al letto: <strong>non sostituisce il giudizio clinico</strong>, la scheda tecnica dei farmaci né la lettura integrale della linea guida.
   </div>
 
@@ -934,6 +945,19 @@ html.js.motore-ko #nomotore{display:block}
     for(var j=0;j<ca.length;j++) if(ca[j].checked) s.ctAss++;
     s.ctRel=0; var cr=document.querySelectorAll(".ctr");
     for(var k=0;k<cr.length;k++) if(cr[k].checked) s.ctRel++;
+    /* Tab. 10: sanguinamento in atto e neoplasia del SNC sono assolute, gravidanza ed epatopatia
+       avanzata relative. Se sono segnate piu' in alto contano anche qui, una volta sola
+       (decisione del medico, 26/12/2026). */
+    s.ctAssVia=[]; s.ctRelVia=[];
+    if(s.acAss && !ck("ct6")) s.ctAssVia.push("sanguinamento maggiore in atto o ICH acuta");
+    if(s.tumCer && !ck("ct3")) s.ctAssVia.push("tumore cerebrale");
+    if(s.grav && !ck("cr3")) s.ctRelVia.push("gravidanza");
+    if(s.child==="C" && !ck("cr7")) s.ctRelVia.push("Child-Pugh C");
+    s.ctAss+=s.ctAssVia.length; s.ctRel+=s.ctRelVia.length;
+    /* e viceversa: un sanguinamento attivo segnato per la trombolisi ferma anche l'anticoagulante
+       (ESC 2019, p. 588: «unless the patient is bleeding»; decisione del medico, 26/12/2026). */
+    s.acVia="";
+    if(!s.acAss && ck("ct6")){ s.acAss=true; s.acVia="Segnata fra le controindicazioni alla trombolisi: <strong>sanguinamento attivo</strong>. "; }
 
     /* derivati */
     s.map = (s.pas!==null&&s.pad!==null) ? (s.pas+2*s.pad)/3 : null;
@@ -1124,13 +1148,49 @@ html.js.motore-ko #nomotore{display:block}
     if(cat==="D2") return {k:"utic", t:"UTIC — subito",
       d:"Ipoperfusione d'organo in atto"+(s.emo==="stabile"?" a pressione conservata (shock normoteso)":"")+": vasopressori e/o inotropi sono raccomandati (1, C-LD) e la finestra per intervenire è ora."};
     if(cat==="E1") return {k:"utic", t:"UTIC — attiva il PERT adesso",
-      d:"Shock cardiogeno da EP: è l'unica categoria in cui tutte e quattro le terapie avanzate raggiungono la classe 2a. Il tempo è la variabile."};
+      d:"Shock cardiogeno da EP: è l'unica categoria in cui tutte e quattro le terapie avanzate raggiungono la classe 2a. "+(s.ctAss>0?"<strong>Qui la trombolisi sistemica è controindicata</strong>: trombectomia meccanica o embolectomia chirurgica. ":"")+"Il tempo è la variabile."};
     if(cat==="E2") return {k:"utic", t:"UTIC — shock refrattario",
-      d:"Trombolisi sistemica ragionevole (2a, C-LD); VA-ECMO ragionevole se le risorse lo consentono (2a, B-NR). Il trasferimento prima della stabilizzazione è 3: Harm (C-EO)."};
+      d:(s.ctAss>0?"<strong>Trombolisi sistemica controindicata in questo paziente</strong>":"Trombolisi sistemica ragionevole (2a, C-LD)")+"; VA-ECMO ragionevole se le risorse lo consentono (2a, B-NR). Il trasferimento prima della stabilizzazione è 3: Harm (C-EO)."};
     return {k:"none", t:"—", d:""};
   }
 
   /* ═══════════ BLOCCHI DEL PIANO ═══════════ */
+  /* quante controindicazioni alla trombolisi, e quali vengono da caselle piu' in alto */
+  function contaCt(n,tipo,via){
+    return "<strong>"+n+" "+(n>1?"controindicazioni "+tipo+"e":"controindicazione "+tipo+"a")+" alla trombolisi</strong>"+
+      (via.length?" ("+(via.length>1?"segnate":(n>1?"una segnata":"segnata"))+" più in alto: "+via.join("; ")+")":"");
+  }
+  /* Tab. 10 della ESC 2019 e scheda tecnica dell'alteplase (4.3) non coincidono: governa la linea guida,
+     il contrasto si legge accanto al risultato (decisione del medico, 26/12/2026). */
+  var SCHEDA_RTPA=[["cr1","TIA nei 6 mesi precedenti"],["cr2","anticoagulante orale efficace (per es. AVK con INR &gt;1,3)"],
+    ["cr4","puntura recente di un vaso non comprimibile"],["cr6","ipertensione grave non controllata"],
+    ["cr7","epatopatia grave"],["cr8","endocardite"],["cr9","ulcera attiva"]];
+  function schedaRtpa(s){
+    if(s.ctAss>0) return "";
+    var v=[];
+    for(var i=0;i<SCHEDA_RTPA.length;i++) if(ck(SCHEDA_RTPA[i][0])) v.push(SCHEDA_RTPA[i][1]);
+    if(s.child && !ck("cr7")) v.push("cirrosi (Child-Pugh "+s.child+")");
+    if(ck("cr3") && !s.grav) v.push("parto da meno di 10 giorni (non la gravidanza)");
+    return "<br>"+RCPP+" "+
+      (v.length?"Per la scheda tecnica dell'alteplase (4.3) "+(v.length>1?"sono controindicazioni":"è una controindicazione")+": <strong>"+v.join("; ")+"</strong>. ":"")+
+      (v.length?"Vieta":"La scheda tecnica dell'alteplase (4.3) vieta")+" anche chirurgia maggiore o trauma grave negli ultimi <strong>3 mesi</strong> (ESC 2019, Tab. 10: 3 settimane) e altri casi, elencati nel blocco 4, «Popolazioni speciali e controindicazioni». Sulle controindicazioni lo strumento segue la linea guida.";
+  }
+  /* Dose sistemica dell'alteplase: le linee guida danno 100 mg senza parlare del peso; sotto 65 kg la scheda
+     (4.2) si ferma a 1,5 mg/kg in tutto, e li' vale la scheda (decisione del medico, 26/12/2026).
+     Arrotondata per difetto: e' un massimo. */
+  function rtpaTot(p){ return p<65 ? Math.floor(1.5*p+1e-9) : 100; }
+  function pesoOk(p){ return p>=25 && p<=250; }
+  function doseNo(catetere){
+    return "<strong>Dose non mostrata</strong>: trombolisi controindicata in questo paziente."+
+      (catetere?" <strong>Alteplase da catetere: solo se lo decide il team.</strong> Nessuna delle due linee guida dice se sia vietato anche così; la AHA/ACC 2026 confronta catetere e trombectomia solo in chi non ha controindicazioni alla trombolisi (p. e1011).":"")+
+      " Le dosi restano nella tabella di riferimento.";
+  }
+  function doseRtpa(s){
+    if(!pesoOk(s.peso)) return "<b>rt-PA: controlla il peso</b> ("+nf(s.peso)+" kg), la dose non si calcola";
+    var t=rtpaTot(s.peso);
+    if(s.peso>=65) return "<b>rt-PA 100 mg EV in 2 ore</b> (sotto 65 kg al massimo 1,5 mg/kg in tutto "+RCPP+" 4.2)";
+    return "<b>rt-PA "+t+" mg EV in 2 ore</b> per "+nf(s.peso)+" kg: 10 mg in bolo in 1–2 minuti, poi "+(t-10)+" mg in 2 ore. Sotto 65 kg la scheda tecnica (4.2) si ferma a <b>1,5 mg/kg</b> in tutto "+RCPP+"; la linea guida dà 100 mg, senza limite di peso";
+  }
   function step(cls,n,t,d,dose){
     return '<div class="step '+cls+'"><div class="step-n">'+n+'</div><div>'+
       '<div class="step-t">'+t+'</div><div class="step-d">'+d+'</div>'+
@@ -1166,7 +1226,9 @@ html.js.motore-ko #nomotore{display:block}
   }
   function nonInSede(cosa){
     if(LG==="esc") return '<br><span class="prov prov-integr">centro spoke</span> <strong>'+cosa+': non in sede.</strong> '+
-      'La raccomandazione stessa è condizionata — «<em>se competenza e risorse sono disponibili in sede</em>»: senza, la strada è la trombolisi sistemica, che hai, più il contatto immediato con il centro di riferimento. Non ritardare una terapia salvavita disponibile in loco per organizzare un trasferimento.';
+      'La raccomandazione stessa è condizionata — «<em>se competenza e risorse sono disponibili in sede</em>»: senza, '+(S().ctAss>0
+        ? 'la strada è il contatto immediato con il centro di riferimento: la trombolisi sistemica, che hai, qui è controindicata.'
+        : 'la strada è la trombolisi sistemica, che hai, più il contatto immediato con il centro di riferimento. Non ritardare una terapia salvavita disponibile in loco per organizzare un trasferimento.');
     return '<br><span class="prov prov-integr">centro spoke</span> <strong>'+cosa+': non in sede.</strong> '+
       'Attiva il PERT/hub di riferimento e discuti il trasferimento — ricordando che nelle categorie C3–D, finché sono stabili, il trasferimento a un centro con terapie avanzate è <em>considerabile</em> '+A2B+' '+loe("C-LD")+
       ', mentre nel paziente instabile (categoria E) trasferire prima di aver stabilizzato è '+A3H+' '+loe("C-EO")+'.';
@@ -1177,7 +1239,7 @@ html.js.motore-ko #nomotore{display:block}
     var L=cat.charAt(0), h='<div class="subsection-label">Anticoagulazione</div>';
     if(s.acAss){
       h+=step("stop","✗","Controindicazione assoluta: non anticoagulare adesso",
-        "Rivaluta la controindicazione a ogni turno: appena l'anticoagulazione è tollerata va iniziata, perché il filtro non la sostituisce.",
+        s.acVia+"Rivaluta la controindicazione a ogni turno: appena l'anticoagulazione è tollerata va iniziata, perché il filtro non la sostituisce.",
         "<b>Filtro cavale</b> se ritenuto necessario in paziente che non tollera l'anticoagulazione: <b>retrievable</b> preferito al permanente "+A1+" "+loe("B-R")+" · utile per ridurre la recidiva a breve termine "+A2A+" "+loe("B-R")+" · tentare la rimozione appena il rischio di EP scende e l'anticoagulante è tollerato "+A1+" "+loe("C-LD")+" (finestra FDA 29–54 giorni; oltre 50 giorni i recuperi si complicano).");
       h+=nodo(["Posizionare un filtro cavale di routine in un paziente <strong>efficacemente anticoagulato</strong> "+A3H+" "+loe("A"),
                "Considerare il filtro un'alternativa definitiva all'anticoagulazione"]);
@@ -1240,8 +1302,9 @@ html.js.motore-ko #nomotore{display:block}
   function secReperfusione(cat, s){
     var h='<div class="subsection-label">Riperfusione — c\'è indicazione?</div>';
     var lisiBlock = s.ctAss>0
-      ? "<br><span class='prov prov-integr'>integrazione</span> <strong>"+s.ctAss+" controindicazione/i assoluta/e alla trombolisi selezionata/e</strong>: la lisi sistemica esce dal tavolo, resta l'opzione meccanica."
-      : (s.ctRel>0 ? "<br><span class='prov prov-integr'>integrazione</span> "+s.ctRel+" controindicazione/i relativa/e: valuta la dose ridotta (25–50 mg) "+A2B+" "+loe("C-LD")+" e discuti in PERT." : "");
+      ? "<br><span class='prov prov-integr'>integrazione</span> "+contaCt(s.ctAss,"assolut",s.ctAssVia)+": la lisi sistemica esce dal tavolo, "+(cat==="E2"?"discuti subito in PERT il VA-ECMO.":"resta l'opzione meccanica.")
+      : (s.ctRel>0 ? "<br><span class='prov prov-integr'>integrazione</span> "+contaCt(s.ctRel,"relativ",s.ctRelVia)+": valuta la dose ridotta (25–50 mg) "+A2B+" "+loe("C-LD")+" e discuti in PERT." : "");
+    lisiBlock += schedaRtpa(s);
     if(cat==="A"||cat==="B"||cat==="C1"){
       h+=step("stop","✗","Nessuna terapia avanzata — e la trombolisi è dannosa",
         "Nelle categorie A1–C2 la trombolisi sistemica <strong>non va utilizzata</strong> rispetto alla sola anticoagulazione, per l'aumento di sanguinamento maggiore e di emorragia intracranica "+A3H+" "+loe("B-R")+" (in A–C1 "+loe("A")+"). CDL, trombectomia meccanica ed embolectomia chirurgica: "+A3NB+" "+loe("C-EO")+".",
@@ -1253,16 +1316,17 @@ html.js.motore-ko #nomotore{display:block}
         "In categoria C2 la trombolisi sistemica non va usata rispetto alla sola anticoagulazione "+A3H+" "+loe("B-R")+".", null);
       h+=step("warn","?","CDL e trombectomia meccanica: incerte",
         "In C2 l'utilità di CDL e MT è incerta "+A2B+" "+loe("C-LD")+"; fra le due, l'utilità relativa non è stabilita "+A2B+" "+loe("B-R")+". Embolectomia chirurgica "+A3NB+" "+loe("C-EO")+"."+
+        (s.ctAss>0?"<br>Qui la trombolisi è controindicata: CDL solo se lo decide il team.":"")+
         (s.clot?"<br><strong>Clot-in-transit presente</strong>: da C3 in su le terapie avanzate diventano ragionevoli "+A2A+" "+loe("C-LD")+" — rivaluta la categoria e discuti in PERT.":"")+
-        (disponibile("mt")?"":nonInSede("CDL/trombectomia meccanica")), null);
+        (disponibile("mt")?"":nonInSede(s.ctAss>0?"trombectomia meccanica":"CDL/trombectomia meccanica")), null);
       return h;
     }
     if(cat==="C3"){
       h+=step("warn","1","Siamo nella zona grigia — decidila in PERT, non da solo",
-        "In C3 tutte le opzioni sono a incertezza dichiarata: trombolisi sistemica "+A2B+" "+loe("C-LD")+", CDL "+A2B+" "+loe("C-LD")+", MT "+A2B+" "+loe("C-LD")+". Embolectomia chirurgica "+A3NB+" "+loe("C-EO")+". Il trasferimento a un centro con terapie avanzate <em>può</em> essere considerato "+A2B+" "+loe("C-LD")+"."+lisiBlock+
+        (s.ctAss>0?"In C3 anche la trombectomia meccanica è a incertezza dichiarata "+A2B+" "+loe("C-LD"):"In C3 tutte le opzioni sono a incertezza dichiarata: trombolisi sistemica "+A2B+" "+loe("C-LD")+", CDL "+A2B+" "+loe("C-LD")+", MT "+A2B+" "+loe("C-LD"))+". Embolectomia chirurgica "+A3NB+" "+loe("C-EO")+". Il trasferimento a un centro con terapie avanzate <em>può</em> essere considerato "+A2B+" "+loe("C-LD")+"."+lisiBlock+
         (s.clot?"<br><strong>Clot-in-transit</strong>: qui le terapie avanzate rispetto alla sola anticoagulazione diventano ragionevoli "+A2A+" "+loe("C-LD")+".":"")+
-        (disponibile("mt")?"":nonInSede("CDL/trombectomia meccanica")),
-        "Se scegli la lisi: <b>rt-PA 100 mg EV in 2 ore</b>, oppure dose ridotta <b>25–50 mg</b> "+A2B+" "+loe("C-LD")+". PEITHO in questa popolazione: sanguinamento extracranico 6,3% vs 1,2%, ictus 2,4% vs 0,2%.");
+        (disponibile("mt")?"":nonInSede(s.ctAss>0?"trombectomia meccanica":"CDL/trombectomia meccanica")),
+        s.ctAss>0?doseNo(true):"Se scegli la lisi: "+doseRtpa(s)+".<br>Oppure dose ridotta <b>25–50 mg</b> "+A2B+" "+loe("C-LD")+". PEITHO in questa popolazione: sanguinamento extracranico 6,3% vs 1,2%, ictus 2,4% vs 0,2%.");
       h+=step("esc","2","Il trigger che cambia tutto",
         "In C3 una <strong>MAP &lt;80 mmHg</strong> identifica i pazienti che potrebbero richiedere escalation "+A2A+" "+loe("B-NR")+
         (s.map!==null?" — nel tuo paziente la MAP è <strong>"+nf(s.map,0)+" mmHg</strong>"+(s.map<80?": sei già oltre la soglia.":"."):" (inserisci PAS e PAD per calcolarla).")+
@@ -1271,27 +1335,27 @@ html.js.motore-ko #nomotore{display:block}
     }
     if(cat==="D1"||cat==="D2"){
       h+=step("warn","1","Riperfusione: considerabile, tutta a classe 2b",
-        "Trombolisi sistemica <em>può essere considerata</em> per prevenire l'ulteriore deterioramento "+A2B+" "+loe("C-LD")+"; CDL e trombectomia meccanica "+A2B+" "+loe("B-NR")+"; embolectomia chirurgica "+A2B+" "+loe("C-LD")+". La scelta si fa in PERT."+lisiBlock+
+        (s.ctAss>0?"":"Trombolisi sistemica <em>può essere considerata</em> per prevenire l'ulteriore deterioramento "+A2B+" "+loe("C-LD")+"; ")+(s.ctAss>0?"Trombectomia meccanica ":"CDL e trombectomia meccanica ")+A2B+" "+loe("B-NR")+"; embolectomia chirurgica "+A2B+" "+loe("C-LD")+". La scelta si fa in PERT."+lisiBlock+
         (s.clot?"<br><strong>Clot-in-transit</strong>: terapie avanzate ragionevoli rispetto alla sola anticoagulazione "+A2A+" "+loe("C-LD")+".":"")+
-        (disponibile("mt")?"":nonInSede("CDL/trombectomia meccanica")),
-        "<b>rt-PA 100 mg EV in 2 ore</b> o <b>25–50 mg</b> a dose ridotta "+A2B+" · CDL: <b>alteplase 5–10 mg per arteria polmonare</b> (&lt;5 mg/PA "+A3NB+" "+loe("B-NR")+"), con anticoagulazione concomitante "+A1+" "+loe("C-LD")+"");
-      h+=step("esc","2","Se trombolizzi o fai CDL, il letto cambia",
-        "Chi riceve trombolisi sistemica o CDL va ricoverato in unità di monitoraggio ravvicinato — ICU o livello intermedio — per sorvegliare gli eventi avversi "+A1+" "+loe("C-EO")+". Dopo trombectomia meccanica in paziente stabile è ragionevole un livello di cura con telemetria continua e personale esperto nelle complicanze del device "+A2A+" "+loe("B-R")+" (in PEERLESS oltre il 60% dei pazienti MT è stato gestito fuori dall'ICU).", null);
+        (disponibile("mt")?"":nonInSede(s.ctAss>0?"trombectomia meccanica":"CDL/trombectomia meccanica")),
+        s.ctAss>0?doseNo(true):doseRtpa(s)+".<br>Oppure <b>25–50 mg</b> a dose ridotta "+A2B+" · CDL: <b>alteplase 5–10 mg per arteria polmonare</b> (&lt;5 mg/PA "+A3NB+" "+loe("B-NR")+"), con anticoagulazione concomitante "+A1+" "+loe("C-LD")+"");
+      h+=step("esc","2",s.ctAss>0?"Dopo la procedura, il letto cambia":"Se trombolizzi o fai CDL, il letto cambia",
+        (s.ctAss>0?"Se il team sceglie la CDL, il paziente va":"Chi riceve trombolisi sistemica o CDL va")+" ricoverato in unità di monitoraggio ravvicinato — ICU o livello intermedio — per sorvegliare gli eventi avversi "+A1+" "+loe("C-EO")+". Dopo trombectomia meccanica in paziente stabile è ragionevole un livello di cura con telemetria continua e personale esperto nelle complicanze del device "+A2A+" "+loe("B-R")+" (in PEERLESS oltre il 60% dei pazienti MT è stato gestito fuori dall'ICU).", null);
       return h;
     }
     if(cat==="E1"){
-      h+=step("esc","1","È l'unica categoria in cui tutto arriva a 2a — scegli e parti",
-        "Trombolisi sistemica + anticoagulazione, se il rischio emorragico è accettabile "+A2A+" "+loe("C-LD")+" · CDL "+A2A+" "+loe("C-LD")+" · trombectomia meccanica "+A2A+" "+loe("B-NR")+" · embolectomia chirurgica "+A2A+" "+loe("B-NR")+". La scelta dipende dal rischio emorragico e da che cosa hai in sede."+lisiBlock+
-        (disponibile("mt")?"":nonInSede("CDL, trombectomia meccanica ed embolectomia chirurgica")),
-        "<b>rt-PA 100 mg EV in 2 ore</b> · dose ridotta <b>25–50 mg</b> "+A2B+" "+loe("C-LD")+" · CDL: <b>alteplase 5–10 mg per arteria polmonare</b><br>FLAME (categoria E1, N=115): endpoint composito 17% vs 63,9%, mortalità 1,9% vs 29,5% con trombectomia meccanica.");
+      h+=step("esc","1",s.ctAss>0?"La trombolisi sistemica qui è controindicata: trombectomia o embolectomia":"È l'unica categoria in cui tutto arriva a 2a — scegli e parti",
+        (s.ctAss>0?"":"Trombolisi sistemica + anticoagulazione, se il rischio emorragico è accettabile "+A2A+" "+loe("C-LD")+" · CDL "+A2A+" "+loe("C-LD")+" · ")+(s.ctAss>0?"Trombectomia":"trombectomia")+" meccanica "+A2A+" "+loe("B-NR")+" · embolectomia chirurgica "+A2A+" "+loe("B-NR")+". La scelta dipende dal rischio emorragico e da che cosa hai in sede."+lisiBlock+
+        (disponibile("mt")?"":nonInSede((s.ctAss>0?"":"CDL, ")+"trombectomia meccanica ed embolectomia chirurgica")),
+        (s.ctAss>0?doseNo(true):doseRtpa(s)+".<br>Dose ridotta <b>25–50 mg</b> "+A2B+" "+loe("C-LD")+" · CDL: <b>alteplase 5–10 mg per arteria polmonare</b>")+"<br>FLAME (categoria E1, N=115): endpoint composito 17% vs 63,9%, mortalità 1,9% vs 29,5% con trombectomia meccanica.");
       h+=step("stop","2","Non spostarlo prima di averlo stabilizzato",
-        "Nei pazienti instabili di categoria E il trasferimento interospedaliero prima della stabilizzazione è <strong>dannoso</strong> "+A3H+" "+loe("C-EO")+". Una terapia salvavita disponibile in loco non va ritardata in attesa del trasporto.", null);
+        "Nei pazienti instabili di categoria E il trasferimento interospedaliero prima della stabilizzazione è <strong>dannoso</strong> "+A3H+" "+loe("C-EO")+"."+(s.ctAss>0&&!disponibile("mt")?"":" Una terapia salvavita disponibile in loco non va ritardata in attesa del trasporto."), null);
       return h;
     }
     if(cat==="E2"){
-      h+=step("esc","1","Trombolisi sistemica e supporto meccanico",
-        "In E2 resta ragionevole la <strong>trombolisi sistemica</strong> "+A2A+" "+loe("C-LD")+". CDL e trombectomia meccanica: <strong>N/A</strong> — non studiate in questa categoria. L'embolectomia chirurgica in E2 <strong>senza</strong> supporto circolatorio meccanico non è raccomandata "+A3NB+" "+loe("B-NR")+"."+lisiBlock,
-        "<b>rt-PA 100 mg EV in 2 ore</b> (o dose ridotta 25–50 mg "+A2B+")");
+      h+=step(s.ctAss>0?"stop":"esc","1",s.ctAss>0?"Supporto meccanico: la trombolisi sistemica qui è controindicata":"Trombolisi sistemica e supporto meccanico",
+        (s.ctAss>0?"":"In E2 resta ragionevole la <strong>trombolisi sistemica</strong> "+A2A+" "+loe("C-LD")+". ")+"CDL e trombectomia meccanica: <strong>N/A</strong> — non studiate in questa categoria. L'embolectomia chirurgica in E2 <strong>senza</strong> supporto circolatorio meccanico non è raccomandata "+A3NB+" "+loe("B-NR")+"."+lisiBlock,
+        s.ctAss>0?doseNo(false):doseRtpa(s)+".<br>Oppure dose ridotta 25–50 mg "+A2B);
       h+=step("esc","2","VA-ECMO",
         "Nello shock cardiogeno refrattario è ragionevole istituire il VA-ECMO, se le risorse lo consentono, per stabilizzare emodinamica e ossigenazione "+A2A+" "+loe("B-NR")+". Sul VA-ECMO l'anticoagulazione sistemica va <strong>continuata</strong> in assenza di sanguinamento "+A1+" "+loe("B-NR")+", rivalutando il bilancio di continuo — le complicanze emorragiche sono più frequenti di quelle trombotiche. L'utilità di terapie avanzate aggiuntive in chi è già su ECMO non è ben stabilita "+A2B+" "+loe("C-LD")+"."+
         (disponibile("ecmo")?"":nonInSede("VA-ECMO e cardiochirurgia")), null);
@@ -1369,11 +1433,11 @@ html.js.motore-ko #nomotore{display:block}
       "Il lattato è raccomandato in C–E "+A1+" "+loe("B-NR")+" ed è il parametro che dice se quello che stai facendo funziona. Nel paziente normoteso, ipoperfusione significa (le due definizioni della fonte, nota di p. e993 e Fig. 2): lattato &gt;2 mmol/L, diuresi &lt;720 mL/24 h o &lt;0,5 mL/kg/h, danno renale acuto (creatinina ↑ ≥0,3 mg/dL in 24 h), indice cardiaco ≤2,2 L/min/m², stato mentale alterato, MAP &lt;60 mmHg, shock score in aumento"+
       (s.ipo?" — nel tuo paziente sono positivi: <strong>"+s.ipoList.join(", ")+"</strong>.":"."), null);
     if(cat==="C3"||cat==="D1"||cat==="D2"){
-      h+=step("esc","3","Chi riceve trombolisi o CDL resta in monitoraggio ravvicinato",
+      h+=step("esc","3",s.ctAss>0?"Se il team sceglie la CDL, monitoraggio ravvicinato":"Chi riceve trombolisi o CDL resta in monitoraggio ravvicinato",
         "Il ricovero in unità di monitoraggio ravvicinato (ICU o livello intermedio) è raccomandato per sorvegliare gli eventi avversi "+A1+" "+loe("C-EO")+". Dopo trombectomia meccanica in paziente stabile, telemetria continua con personale esperto nelle complicanze del device è ragionevole "+A2A+" "+loe("B-R")+" — non necessariamente ICU.", null);
     }
     h+=step("","4","Quando il paziente si stabilizza",
-      "Anticoagulazione parenterale iniziale con EBPM, preferita all'UFH dopo procedura endovascolare o trombolisi "+A1+" "+loe("B-NR")+"; poi passaggio all'orale. Al momento della dimissione: contatto entro 7 giorni "+A1+" "+loe("C-LD")+", visita al 3° mese "+A1+" "+loe("C-EO")+", eco di controllo se l'eco in acuto era alterato o i sintomi persistono, e ricerca attiva dei sintomi a ogni visita per almeno 1 anno "+A1+" "+loe("C-LD")+".", null);
+      (s.acAss?"<strong>Solo quando l'anticoagulante sarà di nuovo possibile.</strong> ":"")+"Anticoagulazione parenterale iniziale con EBPM, preferita all'UFH dopo procedura endovascolare o trombolisi "+A1+" "+loe("B-NR")+"; poi passaggio all'orale. Al momento della dimissione: contatto entro 7 giorni "+A1+" "+loe("C-LD")+", visita al 3° mese "+A1+" "+loe("C-EO")+", eco di controllo se l'eco in acuto era alterato o i sintomi persistono, e ricerca attiva dei sintomi a ogni visita per almeno 1 anno "+A1+" "+loe("C-LD")+".", null);
     return h;
   }
 
@@ -1399,10 +1463,10 @@ html.js.motore-ko #nomotore{display:block}
       it.push("Carico di fluidi indiscriminato: boli ≤500 mL, il VD si sovraccarica");
       it.push("Sedare o intubare senza avere vasopressori e inotropi già pronti "+A1+" "+loe("C-LD"));
       it.push("Sedazione profonda o ventilazione meccanica non indicate: "+A3H+" "+loe("C-LD"));
-      it.push("Trasferire senza aver prima somministrato la terapia salvavita disponibile in loco");
+      if(!(s.ctAss>0&&!disponibile("mt"))) it.push("Trasferire senza aver prima somministrato la terapia salvavita disponibile in loco");
     } else if(cat==="E1"){
       it.push("<strong>Trasferire prima di aver stabilizzato</strong>: "+A3H+" "+loe("C-EO"));
-      it.push("Ritardare una terapia salvavita disponibile in sede in attesa del trasporto");
+      if(!(s.ctAss>0&&!disponibile("mt"))) it.push("Ritardare una terapia salvavita disponibile in sede in attesa del trasporto");
       it.push("Salire indefinitamente con la noradrenalina oltre i 15 µg/min invece di aggiungere un secondo vasopressore");
       it.push("Indurre l'anestesia senza il supporto emodinamico pronto: nelle serie chirurgiche il 19–28% ha richiesto RCP dopo induzione");
     } else if(cat==="E2"){
@@ -1545,12 +1609,14 @@ html.js.motore-ko #nomotore{display:block}
   function destinazioneEsc(cat, s){
     if(!cat) return {k:"none", t:"Destinazione — in attesa di dati", d:""};
     if(cat==="ALTO") return {k:"utic", t:"UTIC — riperfusione adesso",
-      d:"Rischio alto = instabilità emodinamica. La riperfusione primaria, nella maggior parte dei casi trombolisi sistemica, è il trattamento di scelta <span class='cor cor-1'>I</span> <span class='loe'>B</span>, insieme al supporto emodinamico. <span class='prov prov-integr'>estrapolazione</span> Il livello di cura non è specificato dalla linea guida: la separazione reparto/UTIC è la nostra."};
+      d:"Rischio alto = instabilità emodinamica. "+(s.ctAss>0?"Serve la riperfusione adesso, ma <strong>la trombolisi sistemica qui è controindicata</strong>: embolectomia chirurgica <span class='cor cor-1'>I</span> <span class='loe'>C</span> o trattamento con catetere <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>":"La riperfusione primaria, nella maggior parte dei casi trombolisi sistemica, è il trattamento di scelta <span class='cor cor-1'>I</span> <span class='loe'>B</span>")+", insieme al supporto emodinamico. <span class='prov prov-integr'>estrapolazione</span> Il livello di cura non è specificato dalla linea guida: la separazione reparto/UTIC è la nostra."};
     if(cat==="IH") return {k:"utic", t:"UTIC / SUB-INTENSIVA — monitorare, non trombolizzare",
       d:"Rischio intermedio-alto: la linea guida chiede monitoraggio <strong>nelle prime ore o giorni</strong> per intercettare la decompensazione emodinamica e poter fare la riperfusione di salvataggio. Nel PEITHO il tempo medio fra randomizzazione e morte o decompensazione nel braccio con sola eparina è stato di <strong>1,79 ± 1,60 giorni</strong>."};
     if(cat==="IL") return {k:"reparto", t:"RICOVERO IN REPARTO",
-      d:"Rischio intermedio-basso: ricovero e anticoagulazione. Nessuna riperfusione di routine, nessun monitoraggio intensivo previsto dalla fonte — ma il paziente ha almeno un indicatore positivo, quindi non è un paziente da dimettere."};
+      d:"Rischio intermedio-basso: ricovero"+(s.acAss?". <strong>Anticoagulante NO finché sanguina</strong>: filtro cavale da considerare <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>":" e anticoagulazione")+". Nessuna riperfusione di routine, nessun monitoraggio intensivo previsto dalla fonte — ma il paziente ha almeno un indicatore positivo, quindi non è un paziente da dimettere."};
     if(cat==="BASSO"){
+      if(s.acAss) return {k:"reparto", t:"RICOVERO IN REPARTO",
+        d:"Rischio basso, ma con controindicazione assoluta all'anticoagulazione: la decisione su filtro cavale e sulla ripresa dell'anticoagulante non si gestisce a domicilio."};
       var manca=[];
       if(!s.f1) manca.push("nessun altro motivo di ricovero");
       if(!s.f2) manca.push("supporto familiare o sociale");
@@ -1568,7 +1634,7 @@ html.js.motore-ko #nomotore{display:block}
     var h='<div class="subsection-label">Anticoagulazione</div>';
     if(s.acAss){
       h+=step("stop","✗","Controindicazione assoluta: filtro cavale, non anticoagulante",
-        "Il filtro va considerato nei pazienti con EP acuta e controindicazione assoluta all'anticoagulazione <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>, e nella recidiva di EP nonostante anticoagulazione terapeutica <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>. L'uso di routine <strong>non è raccomandato</strong> <span class='cor cor-3h'>III</span> <span class='loe'>A</span>: nel PREPIC il filtro ha ridotto la recidiva di EP ma aumentato la TVP, senza differenze su mortalità.",
+        s.acVia+"Il filtro va considerato nei pazienti con EP acuta e controindicazione assoluta all'anticoagulazione <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>, e nella recidiva di EP nonostante anticoagulazione terapeutica <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>. L'uso di routine <strong>non è raccomandato</strong> <span class='cor cor-3h'>III</span> <span class='loe'>A</span>: nel PREPIC il filtro ha ridotto la recidiva di EP ma aumentato la TVP, senza differenze su mortalità.",
         "Complicanze non rare: penetrazione della parete venosa nel <b>19%</b> di 9002 procedure; nel 5% è servito un intervento maggiore. Il filtro non deve ritardare l'inizio dell'anticoagulazione appena diventa sicura — vale a maggior ragione nel paziente oncologico, in cui il rischio di recidiva senza anticoagulante è particolarmente alto.");
       return h;
     }
@@ -1622,16 +1688,18 @@ html.js.motore-ko #nomotore{display:block}
   function escReperf(cat, s){
     var h='<div class="subsection-label">Riperfusione</div>';
     var acc = Math.min(50, 0.6*(s.peso||75));
-    var doseLisi = "<b>rt-PA 100 mg EV in 2 ore</b> — regime di riferimento, preferito alle infusioni prolungate di streptochinasi e urochinasi"+
-      "<br>Regime accelerato <b>0,6 mg/kg in 15 min, massimo 50 mg</b> = <b>"+nf(acc,0)+" mg</b> per "+nf(s.peso,0)+" kg — <em>non</em> ufficialmente approvato, usato nell'instabilità emodinamica estrema come l'arresto cardiaco"+
+    var doseLisi = s.ctAss>0 ? doseNo(true) : doseRtpa(s)+".<br>È il regime di riferimento, preferito alle infusioni prolungate di streptochinasi e urochinasi"+
+      "<br>Regime accelerato <b>0,6 mg/kg in 15 min, massimo 50 mg</b> = <b>"+(pesoOk(s.peso)?nf(acc,0)+" mg</b> per "+nf(s.peso)+" kg":"controlla il peso</b>")+" — <em>non</em> ufficialmente approvato, usato nell'instabilità emodinamica estrema come l'arresto cardiaco"+
       "<br><span class='prov prov-fonte'>nota</span> ESC 2019: i dati preliminari sull'rt-PA a dose ridotta <strong>necessitano di conferma</strong> prima di poter essere raccomandati. È una differenza rispetto ad AHA/ACC 2026, che la considera <span class='cor cor-2b'>IIb</span>.";
     var ctrl = s.ctAss>0
-      ? "<br><span class='prov prov-fonte'>Tab. 10</span> <strong>"+s.ctAss+" controindicazione/i assoluta/e alla fibrinolisi</strong>: la lisi sistemica esce dal tavolo."
-      : (s.ctRel>0 ? "<br><span class='prov prov-fonte'>Tab. 10</span> "+s.ctRel+" controindicazione/i relativa/e: pesa il rischio emorragico e discutine in team." : "");
+      ? "<br><span class='prov prov-fonte'>Tab. 10</span> "+contaCt(s.ctAss,"assolut",s.ctAssVia)+": la lisi sistemica esce dal tavolo."
+      : (s.ctRel>0 ? "<br><span class='prov prov-fonte'>Tab. 10</span> "+contaCt(s.ctRel,"relativ",s.ctRelVia)+": pesa il rischio emorragico e discutine in team." : "");
+    ctrl += schedaRtpa(s);
     if(cat==="ALTO"){
-      h+=step("esc","1","Trombolisi sistemica — è il trattamento di scelta",
+      h+=step(s.ctAss>0?"stop":"esc","1",s.ctAss>0?"Trombolisi sistemica — di norma è il trattamento di scelta, qui è controindicata":"Trombolisi sistemica — è il trattamento di scelta",
+        s.ctAss>0 ? "Nell'EP ad alto rischio la trombolisi sistemica è raccomandata <span class='cor cor-1'>I</span> <span class='loe'>B</span>, ma non in questo paziente."+ctrl+" Passa al punto 2." :
         "La trombolisi sistemica è <strong>raccomandata</strong> nell'EP ad alto rischio <span class='cor cor-1'>I</span> <span class='loe'>B</span>. Il beneficio è massimo se iniziata entro <strong>48 ore</strong> dall'esordio dei sintomi, ma resta utile fino a 6–14 giorni. Nelle metanalisi che includevano pazienti ad alto rischio: riduzione significativa dell'endpoint combinato mortalità + recidiva, al prezzo di un <strong>9,9%</strong> di sanguinamenti severi e <strong>1,7%</strong> di emorragie intracraniche."+ctrl,
-        doseLisi+"<br><b>Streptochinasi</b> 250 000 UI in 30 min, poi 100 000 UI/h per 12–24 h · accelerato 1,5 milioni UI in 2 h<br><b>Urochinasi</b> 4400 UI/kg in 10 min, poi 4400 UI/kg/h per 12–24 h · accelerato 3 milioni UI in 2 h");
+        s.ctAss>0 ? doseLisi : doseLisi+"<br><b>Streptochinasi</b> 250 000 UI in 30 min, poi 100 000 UI/h per 12–24 h · accelerato 1,5 milioni UI in 2 h<br><b>Urochinasi</b> 4400 UI/kg in 10 min, poi 4400 UI/kg/h per 12–24 h · accelerato 3 milioni UI in 2 h");
       h+=step("stop","2","Se la lisi è controindicata o è fallita",
         "L'<strong>embolectomia chirurgica</strong> è raccomandata nei pazienti ad alto rischio in cui la trombolisi è controindicata o è fallita <span class='cor cor-1'>I</span> <span class='loe'>C</span>. Il <strong>trattamento percutaneo con catetere</strong> va considerato nella stessa situazione <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>. Entrambi <em>se competenza e risorse sono disponibili in sede</em>.<br>Trombolisi fallita significa: instabilità clinica persistente e disfunzione del VD invariata all'ecocardiogramma dopo <strong>36 ore</strong> — succede nell'8% dei pazienti ad alto rischio."+
         (disponibile("mt")?"":nonInSede("embolectomia chirurgica e trattamento con catetere")), null);
@@ -1640,22 +1708,24 @@ html.js.motore-ko #nomotore{display:block}
         (disponibile("ecmo")?"":nonInSede("VA-ECMO e cardiochirurgia")), null);
       h+=escMetaLisi()+escDevice();
       if(s.emo==="refr") h+=step("stop","4","Se è in arresto",
-        "L'EP entra nella diagnosi differenziale dell'arresto con ritmo non defibrillabile su attività elettrica senza polso. La decisione di trattare va presa <strong>presto</strong>, quando un buon esito è ancora possibile. La trombolisi va considerata; una volta somministrato il trombolitico, la rianimazione va <strong>proseguita per almeno 60–90 minuti</strong> prima di sospendere i tentativi.",
-        "Regime accelerato <b>0,6 mg/kg in 15 min (max 50 mg)</b> = <b>"+nf(acc,0)+" mg</b> per "+nf(s.peso,0)+" kg");
+        (s.ctAss>0?"<strong>Qui hai segnato una controindicazione assoluta alla trombolisi (Tab. 10): decide il team.</strong> ":"")+"L'EP entra nella diagnosi differenziale dell'arresto con ritmo non defibrillabile su attività elettrica senza polso. La decisione di trattare va presa <strong>presto</strong>, quando un buon esito è ancora possibile. "+
+        (s.ctAss>0?"Restano l'embolectomia chirurgica <span class='cor cor-1'>I</span> <span class='loe'>C</span> o il trattamento con catetere <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>, se ci sono in sede; l'ECMO solo insieme a uno dei due <span class='cor cor-2b'>IIb</span> <span class='loe'>C</span>.":
+        "La trombolisi va considerata; una volta somministrato il trombolitico, la rianimazione va <strong>proseguita per almeno 60–90 minuti</strong> prima di sospendere i tentativi."),
+        s.ctAss>0 ? doseNo(false) : "Regime accelerato <b>0,6 mg/kg in 15 min (max 50 mg)</b> = <b>"+(pesoOk(s.peso)?nf(acc,0)+" mg</b> per "+nf(s.peso)+" kg":"controlla il peso</b>"));
       return h;
     }
     if(cat==="IH"){
       h+=step("stop","✗","Niente trombolisi primaria — ma tieni il piano B pronto",
         "L'uso di routine della trombolisi sistemica come trattamento primario <strong>non è raccomandato</strong> nel rischio intermedio o basso <span class='cor cor-3h'>III</span> <span class='loe'>B</span>: nel PEITHO ha ridotto la decompensazione emodinamica ma ha aumentato in parallelo i sanguinamenti severi extracranici e intracranici, e il bilancio non regge. Il messaggio chiave n. 6 della linea guida: nell'intermedio-alto la riperfusione non è di prima linea, ma <strong>pianifica in anticipo con il team la strategia da attivare se il quadro peggiora</strong>.", null);
       h+=step("esc","1","Riperfusione di salvataggio: quando scatta",
-        "La trombolisi di salvataggio è <strong>raccomandata</strong> nei pazienti che sviluppano deterioramento emodinamico in corso di anticoagulazione <span class='cor cor-1'>I</span> <span class='loe'>B</span>. In alternativa, embolectomia chirurgica o trattamento percutaneo con catetere vanno considerati <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>, se competenza e risorse sono in sede."+ctrl+
+        "La trombolisi di salvataggio è <strong>raccomandata</strong> nei pazienti che sviluppano deterioramento emodinamico in corso di anticoagulazione <span class='cor cor-1'>I</span> <span class='loe'>B</span>. "+(s.ctAss>0?"<strong>Qui è controindicata</strong>: valgono le alternative, cioè embolectomia":"In alternativa, embolectomia")+" chirurgica o trattamento percutaneo con catetere vanno considerati <span class='cor cor-2a'>IIa</span> <span class='loe'>C</span>, se competenza e risorse sono in sede."+ctrl+
         (disponibile("mt")?"":nonInSede("embolectomia chirurgica e trattamento con catetere")),
         doseLisi);
       h+=escMetaLisi()+escDevice();
       return h;
     }
     h+=step("stop","✗","Nessuna riperfusione",
-      "Nel rischio intermedio-basso e basso l'anticoagulazione da sola è il trattamento adeguato. La trombolisi sistemica di routine <strong>non è raccomandata</strong> <span class='cor cor-3h'>III</span> <span class='loe'>B</span>. Il rapporto rischio-beneficio di embolectomia chirurgica e procedure con catetere <strong>non è stato stabilito</strong> in queste categorie.", null);
+      "Nel rischio intermedio-basso e basso l'anticoagulazione da sola è il trattamento adeguato"+(s.acAss?" (qui solo quando il sanguinamento lo permette)":"")+". La trombolisi sistemica di routine <strong>non è raccomandata</strong> <span class='cor cor-3h'>III</span> <span class='loe'>B</span>. Il rapporto rischio-beneficio di embolectomia chirurgica e procedure con catetere <strong>non è stato stabilito</strong> in queste categorie.", null);
     return h;
   }
 
@@ -1719,7 +1789,7 @@ html.js.motore-ko #nomotore{display:block}
         "Nel PEITHO il tempo medio fra randomizzazione e morte o decompensazione emodinamica nel braccio con sola eparina è stato di <strong>1,79 ± 1,60 giorni</strong>. La linea guida chiede quindi di monitorare i pazienti con disfunzione del VD <em>più</em> troponina positiva <strong>nelle prime ore o giorni</strong>, per intercettare la decompensazione e poter fare la riperfusione di salvataggio.",
         "<span class='prov prov-integr'>integrazione</span> In pratica: monitoraggio continuo di pressione, frequenza e saturazione, diuresi, lattato ed emogas seriati, ecocardiogramma di controllo a ogni cambio di quadro, emocromo e piastrine, sorveglianza del sito di accesso dopo procedure.");
       if(cat==="IH") h+=step("","2","Non passare all'orale troppo presto",
-        "È ragionevole lasciare i pazienti a rischio intermedio-alto in <strong>EBPM per i primi 2–3 giorni</strong> e assicurarsi che restino stabili prima di passare all'anticoagulante orale. Vanno comunque rispettate le specifiche della fase iniziale: dose più alta di apixaban o rivaroxaban, o il periodo minimo di eparina prima di dabigatran o edoxaban.", null);
+        (s.acAss?"<strong>Solo quando l'anticoagulante sarà di nuovo possibile.</strong> ":"")+"È ragionevole lasciare i pazienti a rischio intermedio-alto in <strong>EBPM per i primi 2–3 giorni</strong> e assicurarsi che restino stabili prima di passare all'anticoagulante orale. Vanno comunque rispettate le specifiche della fase iniziale: dose più alta di apixaban o rivaroxaban, o il periodo minimo di eparina prima di dabigatran o edoxaban.", null);
       h+=step("esc","3","Il piano di escalation, scritto prima che serva",
         "Messaggio chiave n. 6 della linea guida: nel rischio intermedio-alto la riperfusione non è di prima linea, ma la strategia va <strong>pianificata prospetticamente con il team</strong>, in modo da avere un piano di contingenza pronto se la situazione si deteriora. Definisci ora: chi chiami, quale opzione di riperfusione, con quale soglia."+
         (disponibile("mt")?"":"<br><span class='prov prov-integr'>centro spoke</span> Se il piano B richiede catetere o chirurgia, quel piano include una telefonata all'hub: falla <em>adesso</em>, non quando il paziente si decompensa."), null);
@@ -1727,7 +1797,9 @@ html.js.motore-ko #nomotore{display:block}
         "Rivalutazione clinica di routine a <strong>3–6 mesi</strong> <span class='cor cor-1'>I</span> <span class='loe'>B</span> e modello integrato di cura per la transizione ospedale-territorio <span class='cor cor-1'>I</span> <span class='loe'>C</span>. Nei pazienti in anticoagulazione estesa: rivalutare a intervalli regolari tolleranza e aderenza al farmaco, funzione epatica e renale, rischio emorragico <span class='cor cor-1'>I</span> <span class='loe'>C</span>.", null);
       return h;
     }
-    h+=step("","1","Ricovero, anticoagulazione, osservazione",
+    h+=step("","1",s.acAss?"Ricovero, osservazione, e anticoagulante appena possibile":(cat==="BASSO"?"Rischio basso: a casa solo con tutte e tre le condizioni":"Ricovero, anticoagulazione, osservazione"),
+      (cat==="BASSO"&&s.acAss)?"Il rischio è basso, ma l'anticoagulante adesso non si può dare: il ricovero serve a decidere il filtro cavale e a iniziare l'anticoagulante appena è sicuro.":
+      cat==="BASSO"?"Nella Figura 6 la dimissione precoce richiede che non ci siano altri motivi di ricovero, che ci sia un supporto familiare o sociale e che l'accesso alle cure sia facile. Se ne manca una, il ricovero è per fattibilità, non per rischio.":
       "Il rischio intermedio-basso ha almeno un indicatore positivo ma non la combinazione VD più troponina: la linea guida prevede il ricovero, senza monitoraggio intensivo né riperfusione. La sorveglianza serve a cogliere il passaggio di categoria — che è quello che conta.",
       "<span class='prov prov-integr'>integrazione</span> Segnali di riclassificazione: comparsa di ipotensione persistente oltre 15 minuti (→ rischio alto), positivizzazione della troponina in presenza di disfunzione del VD (→ intermedio-alto), lattato in salita, aumento del fabbisogno di ossigeno.");
     h+=step("","2","Verso la dimissione",
@@ -1806,10 +1878,10 @@ html.js.motore-ko #nomotore{display:block}
   function escNonFare(cat, s){
     var it=[];
     if(cat==="ALTO"){
-      it.push("Ritardare l'anticoagulazione con UFH in attesa della conferma diagnostica "+I+" "+loe("C"));
+      if(!s.acAss) it.push("Ritardare l'anticoagulazione con UFH in attesa della conferma diagnostica "+I+" "+loe("C"));
       it.push("Usare l'ECMO come tecnica isolata: senza embolectomia chirurgica associata non ha mostrato beneficio clinico");
       it.push("Intubare quando il paziente tollera la ventilazione non invasiva: l'induzione e la pressione positiva possono far precipitare l'emodinamica");
-      it.push("Interrompere la rianimazione prima di <strong>60–90 minuti</strong> dopo aver somministrato un trombolitico in arresto da EP");
+      if(!(s.ctAss>0)) it.push("Interrompere la rianimazione prima di <strong>60–90 minuti</strong> dopo aver somministrato un trombolitico in arresto da EP");
     } else if(cat==="IH"){
       it.push("Trombolisi sistemica primaria di routine: "+III3+" "+loe("B")+" — nel PEITHO il prezzo emorragico ha annullato il beneficio");
       it.push("Passare all'anticoagulante orale prima di 2–3 giorni di stabilità in EBPM");
@@ -1833,8 +1905,8 @@ html.js.motore-ko #nomotore{display:block}
   /* ── ESC · gravidanza ── */
   function escGravidanza(s){
     var h='<div class="subsection-label">Percorso gravidanza <span style="font-size:11px;font-weight:400;color:var(--text-muted)">(§9, Figura 7)</span></div>';
-    h+=step("","1","Terapia: EBPM, sul peso di inizio gravidanza",
-      "Una dose terapeutica <strong>fissa</strong> di EBPM basata sul <strong>peso di inizio gravidanza</strong> è la terapia raccomandata nella maggior parte delle gravide senza instabilità emodinamica "+I+" "+loe("B")+". L'EBPM non attraversa la placenta: nessun rischio di emorragia fetale o teratogenicità. I dati favoriscono un dosaggio simile alla paziente non gravida, in monosomministrazione o in due somministrazioni.",
+    h+=step(s.acAss?"stop":"","1",s.acAss?"EBPM: adesso no, c'è un sanguinamento in atto":"Terapia: EBPM, sul peso di inizio gravidanza",
+      (s.acAss?"<strong>Adesso NO: hai segnato un sanguinamento in atto.</strong> Vale quando l'anticoagulante sarà di nuovo possibile. ":"")+"Una dose terapeutica <strong>fissa</strong> di EBPM basata sul <strong>peso di inizio gravidanza</strong> è la terapia raccomandata nella maggior parte delle gravide senza instabilità emodinamica "+I+" "+loe("B")+". L'EBPM non attraversa la placenta: nessun rischio di emorragia fetale o teratogenicità. I dati favoriscono un dosaggio simile alla paziente non gravida, in monosomministrazione o in due somministrazioni.",
       "Prima di somministrare: <b>emocromo</b> con emoglobina e piastrine, <b>clearance della creatinina</b>, valutazione del rischio emorragico e assenza di controindicazioni.<br>Monitoraggio anti-Xa: da riservare a situazioni specifiche — VTE ricorrente, insufficienza renale, pesi estremi. Non di routine.");
     h+=step("","2","Diagnosi senza irradiare più del necessario",
       "Regole di predizione clinica e D-dimero vanno considerati per escludere l'EP "+IIA+" "+loe("B")+" — tenendo presente che il D-dimero sale fisiologicamente e nel terzo trimestre è sopra soglia in quasi una donna su quattro. La <strong>CUS</strong> va considerata, soprattutto se ci sono sintomi di TVP, proprio per evitare irradiazione inutile "+IIA+" "+loe("B")+": una TVP prossimale chiude la questione. Poi radiografia del torace e, secondo il risultato, <strong>scintigrafia perfusoria o CTPA a basso dosaggio</strong> "+IIA+" "+loe("C")+"; se la radiografia è alterata, la CTPA è la prima scelta.",
@@ -1843,7 +1915,7 @@ html.js.motore-ko #nomotore{display:block}
       "<strong>Niente ago spinale o peridurale se non sono passate almeno 24 ore</strong> dall'ultima dose terapeutica di EBPM "+III3+" "+loe("C")+". <strong>Niente EBPM entro 4 ore</strong> dalla rimozione del catetere peridurale "+III3+" "+loe("C")+". Nelle donne in EBPM terapeutica va considerato seriamente un <strong>parto programmato</strong>, per non farsi trovare in travaglio spontaneo con la paziente pienamente anticoagulata.",
       "Nelle situazioni ad alto rischio, per esempio EP recente: convertire l'EBPM in <b>UFH almeno 36 ore prima</b> del parto, sospendere l'infusione <b>4–6 ore prima</b> e verificare che l'aPTT sia normale prima dell'anestesia loco-regionale.<br>Dopo il parto: l'anticoagulazione va proseguita per <b>almeno 6 settimane</b>, con una durata complessiva minima di <b>3 mesi</b>. EBPM e warfarin sono compatibili con l'allattamento, i NOAC no.");
     h+=step("esc","4","Se l'EP è ad alto rischio",
-      "Trombolisi o embolectomia chirurgica <strong>vanno considerate</strong> nelle gravide con EP ad alto rischio "+IIA+" "+loe("C")+". In una revisione sistematica di 127 casi di EP severa in gravidanza o entro 6 settimane dal parto, la sopravvivenza è stata del <strong>94%</strong> dopo trombolisi e dell'<strong>86%</strong> dopo trombectomia chirurgica; sanguinamento maggiore nel <strong>18%</strong> dei casi in gravidanza e nel <strong>58%</strong> nel post-partum; morte fetale nel 12% e nel 20% rispettivamente. La trombolisi <strong>non va usata nel peri-partum</strong> salvo EP che minaccia la vita. Tipicamente in acuto si usa l'UFH.",
+      (s.ctAss>0?"<strong>In questa paziente la trombolisi è controindicata</strong> (Tab. 10). Va considerata l'<strong>embolectomia chirurgica</strong> "+IIA+" "+loe("C")+": la linea guida la mette insieme alla trombolisi, qui esclusa. ":"Trombolisi o embolectomia chirurgica <strong>vanno considerate</strong> nelle gravide con EP ad alto rischio "+IIA+" "+loe("C")+". ")+"In una revisione sistematica di 127 casi di EP severa in gravidanza o entro 6 settimane dal parto, la sopravvivenza è stata del <strong>94%</strong> dopo trombolisi e dell'<strong>86%</strong> dopo trombectomia chirurgica; sanguinamento maggiore nel <strong>18%</strong> dei casi in gravidanza e nel <strong>58%</strong> nel post-partum; morte fetale nel 12% e nel 20% rispettivamente."+(s.ctAss>0?"":" La trombolisi <strong>non va usata nel peri-partum</strong> salvo EP che minaccia la vita.")+(s.acAss?"":" Tipicamente in acuto si usa l'UFH."),
       "Se il quadro è di arresto o deterioramento improvviso altrimenti inspiegato, specie con coagulazione intravascolare disseminata, considera l'<b>embolia di liquido amniotico</b> "+IIA+" "+loe("C")+": incidenza 2–7 per 100 000 parti, letalità riportata 13–19%, gestione di supporto con trattamento tempestivo di sanguinamento e coagulopatia.");
     return h;
   }
@@ -1852,7 +1924,8 @@ html.js.motore-ko #nomotore{display:block}
   function escEmergenza(s){
     var h='<div class="subsection-label">Sequenza di emergenza <span style="font-size:11px;font-weight:400;color:var(--text-muted)">(Suppl. Fig. 1)</span></div>';
     h+=step("stop","1","Sei cose insieme, prima della TC",
-      "<strong>1 · Eparina 80 UI/kg EV</strong> → <span class='dose-live' data-perkg='80' data-unit='UI'></span> per "+nf(s.peso,0)+" kg, subito, senza aspettare la conferma.<br>"+
+      (s.acAss?"<strong>1 · Eparina: NO.</strong> Hai segnato un sanguinamento in atto: è una controindicazione assoluta all'anticoagulante. Vedi «filtro cavale», sotto.<br>":
+      "<strong>1 · Eparina 80 UI/kg EV</strong> → <span class='dose-live' data-perkg='80' data-unit='UI'></span> per "+nf(s.peso,0)+" kg, subito, senza aspettare la conferma.<br>")+
       "<strong>2 · ECG</strong>: escludere una sindrome coronarica acuta, cercare i segni di sovraccarico destro.<br>"+
       "<strong>3 · Ecocardiografia</strong>: escludere le cause cardiache alternative e confermare la disfunzione del VD — nel paziente altamente instabile l'evidenza ecocardiografica di disfunzione destra <strong>basta</strong> per andare alla riperfusione senza altri test.<br>"+
       "<strong>4 · Ossigeno</strong> e <strong>Ringer lattato o fisiologica 200–500 mL EV</strong>.<br>"+
@@ -1864,7 +1937,7 @@ html.js.motore-ko #nomotore{display:block}
       (disponibile("ecmo")?"":"<br><span class='prov prov-integr'>centro spoke</span> ECMO non in sede: è il momento della telefonata, non dopo."), null);
     h+=step("esc","3","Bivio: quale riperfusione",
       "<strong>ECMO già iniziata, oppure controindicazione assoluta alla trombolisi</strong> → embolectomia <strong>chirurgica o con catetere</strong>.<br><strong>Altrimenti</strong> → <strong>trombolisi</strong>."+
-      (s.ctAss>0?"<br><span class='prov prov-fonte'>in questo paziente</span> Hai selezionato "+s.ctAss+" controindicazione/i assoluta/e: sei sul ramo chirurgico o interventistico.":""), null);
+      (s.ctAss>0?"<br><span class='prov prov-fonte'>in questo paziente</span> Hai segnato "+contaCt(s.ctAss,"assolut",s.ctAssVia)+": sei sul ramo chirurgico o interventistico.":""), null);
     return h;
   }
 
@@ -1873,12 +1946,12 @@ html.js.motore-ko #nomotore{display:block}
     var it=[];
     if(s.ext==="sub"){
       it.push(["EP subsegmentaria",
-        "<strong>Singola subsegmentaria</strong> in paziente ambulatoriale, senza neoplasia e senza TVP prossimale → <strong>sorveglianza clinica</strong>. <strong>Singola subsegmentaria</strong> in paziente ricoverato, oncologico, o con TVP prossimale confermata → <strong>anticoagulare</strong>. <strong>Subsegmentarie multiple</strong> → anticoagulare.",
+        (s.acAss?"<strong>Adesso niente anticoagulante: hai segnato un sanguinamento in atto.</strong> Ciò che segue vale quando sarà di nuovo possibile. ":"")+"<strong>Singola subsegmentaria</strong> in paziente ambulatoriale, senza neoplasia e senza TVP prossimale → <strong>sorveglianza clinica</strong>. <strong>Singola subsegmentaria</strong> in paziente ricoverato, oncologico, o con TVP prossimale confermata → <strong>anticoagulare</strong>. <strong>Subsegmentarie multiple</strong> → anticoagulare.",
         "La concordanza fra osservatori sulla diagnosi di EP subsegmentaria è <strong>scarsa</strong>: fatti confermare il reperto da un radiologo toracico esperto prima di impostare mesi di anticoagulante. Il suggerimento poggia su evidenza indiretta e dati limitati."]);
     }
     if(s.pres==="inc"){
       it.push(["EP incidentale",
-        "Se è una <strong>singola subsegmentaria</strong>, vale quanto sopra. <strong>In tutti gli altri casi: anticoagulare.</strong>",
+        (s.acAss?"<strong>Adesso niente anticoagulante: hai segnato un sanguinamento in atto.</strong> Ciò che segue vale quando sarà di nuovo possibile. ":"")+"Se è una <strong>singola subsegmentaria</strong>, vale quanto sopra. <strong>In tutti gli altri casi: anticoagulare.</strong>",
         "Suggerimento basato su dati di coorte retrospettivi."]);
     }
     if(s.acAss){
@@ -1893,13 +1966,13 @@ html.js.motore-ko #nomotore{display:block}
     }
     if(s.phCron){
       it.push(["EP «acuta su cronica»",
-        "Concentrati sul <strong>problema acuto</strong>: stratifica e tratta secondo la categoria di rischio, come per qualunque EP. Poi: <strong>ecocardiogramma alla dimissione</strong>, documentando l'eventuale ipertensione polmonare o disfunzione del VD persistente; anticoagulazione per almeno 3 mesi; visita di controllo programmata a 3 mesi, dove valuterai sintomi persistenti o in peggioramento e l'eventuale invio a un centro esperto di PH/CTEPH.",
+        "Concentrati sul <strong>problema acuto</strong>: stratifica e tratta secondo la categoria di rischio, come per qualunque EP. Poi: <strong>ecocardiogramma alla dimissione</strong>, documentando l'eventuale ipertensione polmonare o disfunzione del VD persistente; anticoagulazione per almeno 3 mesi"+(s.acAss?" (quando il sanguinamento lo permette)":"")+"; visita di controllo programmata a 3 mesi, dove valuterai sintomi persistenti o in peggioramento e l'eventuale invio a un centro esperto di PH/CTEPH.",
         "Sospetta il quadro cronico quando trovi spessore parietale del VD aumentato o velocità di rigurgito tricuspidalico oltre i valori compatibili con un sovraccarico acuto — <strong>&gt;3,8 m/s</strong>, o gradiente sistolico tricuspidalico &gt;60 mmHg."+
         n22("cronica",N22_PAPS)]);
     }
     if(s.dial==="si" || (s.clcr!==null && s.clcr<15)){
       it.push(["Insufficienza renale terminale",
-        "<strong>Somministra UFH</strong>, e considera il monitoraggio con <strong>anti-Xa piuttosto che aPTT</strong>.",
+        (s.acAss?"<strong>Solo quando l'anticoagulante sarà di nuovo possibile.</strong> ":"")+"<strong>Somministra UFH</strong>, e considera il monitoraggio con <strong>anti-Xa piuttosto che aPTT</strong>.",
         "La fonte è esplicita: <strong>non esiste un'opzione anticoagulante davvero sicura</strong> in questi pazienti, anche se nella pratica clinica si usa pure l'EBPM con monitoraggio anti-Xa."]);
     }
     if(s.ormoni && s.sesso==="f"){
@@ -1909,7 +1982,7 @@ html.js.motore-ko #nomotore{display:block}
     }
     if(s.grav){
       it.push(["Dopo un'EP in gravidanza",
-        "EBPM <strong>per tutta la gravidanza e per oltre 6 settimane dopo il parto</strong>, con una durata complessiva minima di 3 mesi. <strong>Mai NOAC</strong> in gravidanza e allattamento.",
+        (s.acAss?"<strong>Adesso NO: hai segnato un sanguinamento in atto.</strong> Vale quando l'anticoagulante sarà di nuovo possibile. ":"")+"EBPM <strong>per tutta la gravidanza e per oltre 6 settimane dopo il parto</strong>, con una durata complessiva minima di 3 mesi. <strong>Mai NOAC</strong> in gravidanza e allattamento.",
         "Avvisa la paziente che nelle gravidanze future servirà la profilassi con EBPM."]);
     }
     if(s.neo){
@@ -2065,11 +2138,13 @@ html.js.motore-ko #nomotore{display:block}
     for(var f=0;f<fd.length;f++){
       fd[f].textContent = (p<50?"5 mg":(p<=100?"7,5 mg":"10 mg"))+" (peso "+nf(p,0)+" kg)";
     }
+    var rt=document.querySelectorAll("[data-rtpa]");
+    for(var a=0;a<rt.length;a++) rt[a].textContent=pesoOk(p)?"Per "+nf(p)+" kg: "+rtpaTot(p)+" mg":"Controlla il peso";
     var mgs=document.querySelectorAll("[data-mg]");
     for(var m=0;m<mgs.length;m++){
       var q=mgs[m], perkg=parseFloat(q.getAttribute("data-mg")), cap=parseFloat(q.getAttribute("data-cap"));
       var tot=perkg*p; if(isFinite(cap)) tot=Math.min(tot,cap);
-      q.textContent=nf(tot,0)+" mg per "+nf(p,0)+" kg";
+      q.textContent=pesoOk(p)?nf(tot,0)+" mg per "+nf(p)+" kg":"controlla il peso";
     }
   }
   var ESC_CLS={ALTO:"E",IH:"D",IL:"C",BASSO:"B"}, ESC_TXT={ALTO:"ALTO",IH:"INT-ALTO",IL:"INT-BASSO",BASSO:"BASSO"};
@@ -2140,17 +2215,17 @@ html.js.motore-ko #nomotore{display:block}
       (r.cat.charAt(0)==="C"?" (SpO₂ &lt;90%, FR ≥30/min o necessità di O₂ supplementare)":(r.cat.charAt(0)==="D"?" (&gt;6 L/min di cannula nasale o maschera non-rebreather)":" (necessità di ventilazione non invasiva o invasiva)"))+
       (r.cat.charAt(0)==="C"?'. In C basta uno dei tre, anche la sola SpO₂ &lt;90%.</div>':'. In '+r.cat.charAt(0)+' conta il <strong>fabbisogno</strong> di ossigeno o di ventilazione, non il solo valore di SpO₂.</div>'));
     if(s.clot && !esc) a.push('<div class="al al-red"><b>Clot-in-transit.</b> Nelle categorie C3–E2 con trombo atriale o ventricolare destro libero flottante, le terapie avanzate rispetto alla sola anticoagulazione sono ragionevoli '+A2A+' '+loe("C-LD")+' per ridurre il rischio di deterioramento. Attiva il PERT.</div>');
-    if(s.acAss && !esc) a.push('<div class="al al-red"><b>Controindicazione assoluta all\'anticoagulazione.</b> Percorso deviato: filtro cavale retrievable '+A1+' '+loe("B-R")+' se il filtro è ritenuto necessario, rimozione appena l\'anticoagulante è tollerato '+A1+' '+loe("C-LD")+'. Nel paziente <em>efficacemente anticoagulato</em> il filtro di routine è '+A3H+' '+loe("A")+'.</div>');
+    if(s.acAss && !esc) a.push('<div class="al al-red"><b>Controindicazione assoluta all\'anticoagulazione.</b> '+s.acVia+'Percorso deviato: filtro cavale retrievable '+A1+' '+loe("B-R")+' se il filtro è ritenuto necessario, rimozione appena l\'anticoagulante è tollerato '+A1+' '+loe("C-LD")+'. Nel paziente <em>efficacemente anticoagulato</em> il filtro di routine è '+A3H+' '+loe("A")+'.</div>');
     if(!esc && s.hestiaN>=1 && r.cat && "AB".indexOf(r.cat.charAt(0))>=0)
       a.push('<div class="al al-blue"><b>Hestia positivo:</b> '+s.hestiaList.join(" · ")+'. Un solo criterio positivo, anche socio-logistico, esclude il domicilio.</div>');
-    if(s.ctAss>0 && r.cat && (esc ? (r.cat==="ALTO"||r.cat==="IH") : "DE".indexOf(r.cat.charAt(0))>=0))
-      a.push('<div class="al al-red"><b>Trombolisi controindicata</b> ('+s.ctAss+' criterio/i assoluto/i). Orientati sulle opzioni meccaniche'+(disponibile("mt")?"":(esc?" — che in uno spoke non hai in sede: la telefonata al centro di riferimento è parte della decisione, e una terapia salvavita disponibile in loco non va ritardata per organizzare un trasferimento":" — che in uno spoke non hai in sede: attiva il PERT dell'hub, senza trasferire un paziente instabile prima di averlo stabilizzato "+A3H+" "+loe("C-EO")))+'.</div>');
+    if(s.ctAss>0 && r.cat && (esc ? (r.cat==="ALTO"||r.cat==="IH") : (r.cat==="C3"||"DE".indexOf(r.cat.charAt(0))>=0)))
+      a.push('<div class="al al-red"><b>Trombolisi controindicata</b> ('+s.ctAss+(s.ctAss>1?' criteri assoluti':' criterio assoluto')+'). '+(r.cat==="E2"?'Discuti subito in PERT il VA-ECMO':'Orientati sulle opzioni meccaniche')+(disponibile("mt")?"":(esc?" — che in uno spoke non hai in sede: la telefonata al centro di riferimento va fatta adesso":" — che in uno spoke non hai in sede: attiva il PERT dell'hub, senza trasferire un paziente instabile prima di averlo stabilizzato "+A3H+" "+loe("C-EO")))+'.</div>');
     if(!esc && r.cat && "CDE".indexOf(r.cat.charAt(0))>=0)
       a.push('<div class="al al-blue"><b>PERT.</b> Nelle categorie C–E il team multidisciplinare è raccomandato '+A1+' '+loe("B-NR")+'. La soglia non è rigida: anche una categoria A–B con comorbilità multiple può beneficiarne.</div>');
-    if(esc && s.acAss) a.push('<div class="al al-red"><b>Controindicazione assoluta all\'anticoagulazione.</b> Il filtro cavale <em>va considerato</em> '+IIA+' '+loe("C")+'. Non ritardare l\'inizio dell\'anticoagulazione appena diventa sicura — vale a maggior ragione nel paziente oncologico. L\'uso di routine del filtro è <strong>non raccomandato</strong> '+III3+' '+loe("A")+'.</div>');
+    if(esc && s.acAss) a.push('<div class="al al-red"><b>Controindicazione assoluta all\'anticoagulazione.</b> '+s.acVia+'Il filtro cavale <em>va considerato</em> '+IIA+' '+loe("C")+'. Non ritardare l\'inizio dell\'anticoagulazione appena diventa sicura — vale a maggior ragione nel paziente oncologico. L\'uso di routine del filtro è <strong>non raccomandato</strong> '+III3+' '+loe("A")+'.</div>');
     if(esc && s.clot) a.push('<div class="al al-red"><b>Trombo mobile nelle sezioni destre.</b> Si trova in meno del 4% dei pazienti non selezionati con EP, ma fino al 18% in terapia intensiva. La sua presenza <strong>conferma di fatto la diagnosi</strong> e si associa ad alta mortalità precoce, soprattutto se coesiste disfunzione del VD. Nel paziente instabile rafforza la decisione di riperfondere subito.</div>');
     if(esc && (r.cat==="ALTO"||r.cat==="IH")) a.push('<div class="al al-blue"><b>Team multidisciplinare.</b> La costituzione di un team e di un programma per la gestione dell\'EP ad alto rischio e dei casi selezionati a rischio intermedio <em>va considerata</em> '+IIA+' '+loe("C")+', secondo le risorse e le competenze di ogni ospedale.</div>');
-    if(esc && s.grav) a.push('<div class="al al-blue"><b>Percorso gravidanza attivo.</b> Il piano qui sotto si apre con la sezione dedicata: EBPM sul peso di inizio gravidanza, diagnostica a bassa dose, regole per parto e anestesia.</div>');
+    if(esc && s.grav) a.push('<div class="al al-blue"><b>Percorso gravidanza attivo.</b> Il piano qui sotto si apre con la sezione dedicata: '+(s.acAss?'<b>EBPM adesso no</b>, hai segnato un sanguinamento in atto':'EBPM sul peso di inizio gravidanza')+', diagnostica a bassa dose, regole per parto e anestesia.</div>');
     el("alerts").innerHTML=a.join("");
 
     /* visibilità blocchi per linea guida */
@@ -2176,7 +2251,7 @@ html.js.motore-ko #nomotore{display:block}
       else if(manual && !navKey)
         head='<div class="al al-gray" style="margin-bottom:12px">Consultazione della categoria <b>'+manual+'</b> — nessun paziente inserito.</div>';
       el("planT").textContent = esc ? ("Il piano — "+(ESC_LBL[show]||show)) : ("Il piano — categoria "+show);
-      el("plan").innerHTML=head+planFor(show,s,manual&&manual!==navKey?destinazione(show,s):dest);
+      el("plan").innerHTML=head+planFor(show,s,manual&&manual!==navKey?(esc?destinazioneEsc(show,s):destinazione(show,s)):dest);
       var bb=el("btnBack"); if(bb) bb.addEventListener("click",function(){manual=null;render();goToLater(el("stagePlan"));});
     } else {
       el("planT").textContent="Il piano";
